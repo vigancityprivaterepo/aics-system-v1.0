@@ -822,7 +822,7 @@ export async function pendingApprovalsByType(req: Request, res: Response) {
 // are left out: most are final and would otherwise sit in the bell for good. Backs the "Returned to you" section of the notification bell.
 export async function returnedToMe(req: Request, res: Response) {
   const { cleanReviewerNote } = await import('../serializers/caseSerializer.js')
-  const approvalStages = ['for_review', 'recommending_approval', 'for_approval'] as const
+  const approvalStages = ['for_review', 'recommending_approval', 'for_approval', 'approved'] as const
   const candidates = await prisma.case.findMany({
     where: {
       socialWorkerId: req.user!.id,

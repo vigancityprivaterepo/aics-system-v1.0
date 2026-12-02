@@ -169,16 +169,27 @@ export default function CaseActionBar({
               ? 'Release the approved case when disbursement is done.'
               : 'This case is approved and awaiting release by an administrative employee.'}
           </p>
-          {canRelease && (
-            <button
-              onClick={() => onTransition('released')}
-              disabled={actionLoading}
-              className="portal-button-primary text-sm"
-            >
-              {actionLoading ? 'Releasing...' : 'Mark as Released'}
-              <ArrowRightIcon className="h-4 w-4" />
-            </button>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {caseData.permissions?.canReturnApproved && (
+              <button
+                onClick={onReturnToEncoding}
+                disabled={actionLoading}
+                className="portal-button-secondary text-sm"
+              >
+                Return to Encoding
+              </button>
+            )}
+            {canRelease && (
+              <button
+                onClick={() => onTransition('released')}
+                disabled={actionLoading}
+                className="portal-button-primary text-sm"
+              >
+                {actionLoading ? 'Releasing...' : 'Mark as Released'}
+                <ArrowRightIcon className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </>
       )}
     </div>

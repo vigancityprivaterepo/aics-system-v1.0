@@ -134,6 +134,15 @@ export function canDeleteCase(
   return user?.role === 'admin' && !NEVER_DELETABLE_STATUSES.has(caseData.status)
 }
 
+// An approved case that has not been released can be pulled back to fix a mistake
+// (e.g. a wrong amount). Case makers without an approval level cannot do this.
+export function canReturnApprovedCase(
+  caseData: { status: CaseStatus },
+  user: Express.AuthUser | undefined,
+) {
+  return caseData.status === 'approved' && userCanBypassOwnership(user)
+}
+
 export function casePermissions(
   caseData: { status: CaseStatus; socialWorkerId: string | null },
   user: Express.AuthUser | undefined,
@@ -147,6 +156,7 @@ export function casePermissions(
   )
   const canDelete = canDeleteCase(caseData, user)
   const canRelease = caseData.status === 'approved' && userCanRelease(user)
+  const canReturnApproved = canReturnApprovedCase(caseData, user)
   const canCancel = user?.role === 'admin' && caseData.status !== 'cancelled'
   const canReassign = user?.role === 'admin' && caseData.status !== 'cancelled'
 
@@ -155,6 +165,7 @@ export function casePermissions(
     canEdit: canModify,
     canManageWorkflow: canModify,
     canRelease,
+    canReturnApproved,
     canDelete,
     canCancel,
     canReassign,

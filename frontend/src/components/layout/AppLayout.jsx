@@ -281,7 +281,7 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
                         </div>
                         <p className="mt-1 truncate text-sm font-medium text-slate-700">{c.beneficiaryName || c.clientName}</p>
                         <p className="mt-0.5 text-xs text-slate-600">
-                          By {RETURNED_BY_STAGE[c.fromStage] || 'approver'}{c.notes ? `: ${c.notes}` : ''}
+                          By {RETURNED_BY_STAGE[c.fromStage] || c.byName || 'approver'}{c.notes ? `: ${c.notes}` : ''}
                         </p>
                       </button>
                     </li>

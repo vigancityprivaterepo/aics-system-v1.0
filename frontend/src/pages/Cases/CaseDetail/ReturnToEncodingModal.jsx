@@ -19,7 +19,8 @@ export default function ReturnToEncodingModal({ isOpen, caseData, loading, onCan
   if (!isOpen) return null
 
   const earlierStages = completedEarlierStages(caseData)
-  const hasEarlierApprovals = earlierStages.length > 0
+  const isApproved = caseData.status === 'approved'
+  const hasEarlierApprovals = !isApproved && earlierStages.length > 0
 
   const handleClose = () => {
     if (loading) return
@@ -59,6 +60,12 @@ export default function ReturnToEncodingModal({ isOpen, caseData, loading, onCan
               autoFocus
             />
           </div>
+
+          {isApproved && (
+            <p className="text-sm text-slate-600">
+              This clears all sign-offs and any signed guarantee letter. The case must be approved again.
+            </p>
+          )}
 
           {hasEarlierApprovals && (
             <div className="grid grid-cols-2 gap-2 text-sm">

@@ -242,7 +242,8 @@ export function serializeCase(caseRow: any, assigneesByStage?: ApprovalAssigneeB
   // left, so the case maker can see what to fix even after resubmitting.
   const statusLogs: any[] = Array.isArray(caseRow.statusLogs) ? caseRow.statusLogs : []
   const reviewerNotes = statusLogs
-    .filter((log) => APPROVAL_STAGE_STATUSES.includes(log?.fromStatus ?? ''))
+    .filter((log) => APPROVAL_STAGE_STATUSES.includes(log?.fromStatus ?? '')
+      || (log?.fromStatus === 'approved' && log.toStatus === 'encoding'))
     .map((log) => ({
       id: log.id,
       fromStage: log.fromStatus,

@@ -4,6 +4,7 @@ const STAGE_LABEL = {
   for_review: 'Reviewer',
   recommending_approval: 'Recommender',
   for_approval: 'Final Approver',
+  approved: 'After approval',
 }
 
 const ACTION = {

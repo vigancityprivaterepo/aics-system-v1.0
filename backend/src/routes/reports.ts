@@ -127,7 +127,11 @@ async function loadCasesForReport(options: {
     // Cancelled/voided cases never got the assistance disbursed, so they're left out of
     // aggregate totals/breakdowns by default — they're still fully viewable and reportable
     // individually via the case detail page, or by explicitly filtering status=cancelled.
-    ...(options.status ? { status: normalizeStatusForDb(options.status) } : { status: { not: 'cancelled' as CaseStatus } }),
+    ...(options.status ? { status: normalizeStatusForDb(options.status) }
+      : basis === 'approved'
+        // A case pulled back after approval is not approved until it is signed again.
+        ? { status: { in: ['approved', 'released'] as CaseStatus[] } }
+        : { status: { not: 'cancelled' as CaseStatus } }),
     ...(Object.keys(clientWhere).length > 0 ? { client: clientWhere } : {}),
   }
 
@@ -336,7 +340,8 @@ async function loadOperationsReport(from: string, to: string, basis: ReportBasis
 
   for (const c of cases) {
     const caseLogs = logsByCaseId.get(c.id) ?? []
-    const approvalLog = [...caseLogs].reverse().find((log) => log.toStatus === 'approved')
+    const isApprovedNow = c.status === 'approved' || c.status === 'released'
+    const approvalLog = isApprovedNow ? [...caseLogs].reverse().find((log) => log.toStatus === 'approved') : undefined
     const releaseLog = [...caseLogs].reverse().find((log) => log.toStatus === 'released')
 
     if (approvalLog) {

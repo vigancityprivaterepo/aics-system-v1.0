@@ -434,7 +434,7 @@ export default function CaseDetailLayout() {
 
       <ReviewerNotesCard caseData={caseData} />
 
-      {(canManageWorkflow || permissions.canRelease || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
+      {(canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
         <CaseActionBar
           caseData={caseData}
           canManageWorkflow={canManageWorkflow}

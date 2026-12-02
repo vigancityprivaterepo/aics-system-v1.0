@@ -5,7 +5,7 @@ import { HttpError } from '../utils/httpError.js'
 import { ACTIVE_APPROVAL_STATUSES, APPROVAL_STAGE_META } from '../types/caseTypes.js'
 import { findCaseWithDetails, getApprovalSettings } from '../queries/caseQueries.js'
 import { updateStatusSchema, cancelCaseSchema, markReadyForReleaseSchema } from '../schemas/caseSchemas.js'
-import { paramId, assertCaseReadable, assertEditableCase, normalizeWorkflowStatus, caseStatusToStep, userCanRelease, allowedCaseTypesForUser } from '../services/caseService.js'
+import { paramId, assertCaseReadable, assertEditableCase, canReturnApprovedCase, normalizeWorkflowStatus, caseStatusToStep, userCanRelease, allowedCaseTypesForUser } from '../services/caseService.js'
 import {
   resolveApprovalAssignees,
   statusToApprovalStage,
@@ -70,7 +70,9 @@ export async function updateStatus(req: Request, res: Response) {
   const nextStep = caseStatusToStep(nextStatus)
   const isReject = nextStatus === 'rejected'
   const isForward = nextStep === currentStep + 1
+  const isApprovedReturn = currentStatus === 'approved' && nextStatus === 'encoding'
   const isAllowedBackward =
+    isApprovedReturn ||
     (currentStatus === 'encoding' && nextStatus === 'intake') ||
     (['for_review', 'recommending_approval', 'for_approval'].includes(currentStatus) && nextStatus === 'encoding') ||
     (currentStatus === 'rejected' && nextStatus === 'encoding')
@@ -96,6 +98,13 @@ export async function updateStatus(req: Request, res: Response) {
     (currentStatus === 'rejected' && nextStatus === 'encoding')
   ) {
     assertEditableCase(caseData, req.user, 'Case status')
+  }
+
+  if (isApprovedReturn) {
+    if (!canReturnApprovedCase(caseData, req.user)) {
+      throw new HttpError(403, 'Only a reviewer, recommender, approver, or admin can return an approved case to encoding.')
+    }
+    if (!normalizedNotes) throw new HttpError(400, 'A reason is required when returning a case to encoding.')
   }
 
   assertTransitionPermission(currentStatus, nextStatus, req.user, normalizedNotes ?? undefined)
@@ -146,9 +155,39 @@ export async function updateStatus(req: Request, res: Response) {
   }
 
   const updated = await prisma.$transaction(async (tx) => {
+    if (isApprovedReturn) {
+      // Guards against the case being released while the return was being submitted.
+      const claimed = await tx.case.updateMany({
+        where: { id: caseData.id, status: 'approved' },
+        data: { status: 'encoding', readyForReleaseAt: null, readyForReleaseByName: null },
+      })
+      if (claimed.count === 0) throw new HttpError(409, 'This case is no longer approved. Refresh and try again.')
+
+      // The signed guarantee letter shows the old details, so it no longer counts.
+      // Unlinking OpenSign keeps a late signature from attaching the old letter again.
+      const where = { caseId: caseData.id }
+      const data = {
+        signedGlUrl: null,
+        glUploadedAt: null,
+        openSignDocumentId: null,
+        openSignStatus: null,
+        openSignSignUrl: null,
+        openSignSentAt: null,
+        openSignSignedAt: null,
+      }
+      await tx.burialDetail.updateMany({ where, data })
+      await tx.hospitalDetail.updateMany({ where, data })
+      await tx.medicalDetail.updateMany({ where, data })
+      await tx.eyeglassDetail.updateMany({ where, data })
+      await tx.applicantApplication.updateMany({
+        where: { caseId: caseData.id, status: ApplicantApplicationStatus.approved },
+        data: { status: ApplicantApplicationStatus.under_review },
+      })
+    }
     const next = await tx.case.update({ where: { id: caseData.id }, data: { status: nextStatus } })
 
     const isBackwardToEncoding =
+      isApprovedReturn ||
       (ACTIVE_APPROVAL_STATUSES.has(currentStatus) && nextStatus === 'encoding') ||
       (currentStatus === 'rejected' && nextStatus === 'encoding')
     // A disapproval reopen (rejected -> encoding) always fully resets the trail — it's an
@@ -156,7 +195,10 @@ export async function updateStatus(req: Request, res: Response) {
     // Encoding" kickback only preserves earlier-stage approvals when the person who sent
     // it back said this was a minor fix (preserveApprovals); otherwise it behaves exactly
     // as before.
-    const shouldWipeApprovals = isBackwardToEncoding && !(preserveApprovals && currentStatus !== 'rejected')
+    // Returning an approved case also always resets: every signatory must sign the
+    // corrected case again.
+    const keepApprovals = preserveApprovals && currentStatus !== 'rejected' && !isApprovedReturn
+    const shouldWipeApprovals = isBackwardToEncoding && !keepApprovals
     if (shouldWipeApprovals) {
       await tx.caseApproval.deleteMany({ where: { caseId: caseData.id } })
     }
@@ -193,7 +235,7 @@ export async function updateStatus(req: Request, res: Response) {
       ? [normalizedNotes, `Resumed at the ${RESUME_STAGE_DESCRIPTION[nextStatus as keyof typeof RESUME_STAGE_DESCRIPTION] ?? nextStatus} stage — earlier-stage approvals were preserved from a prior "minor fix" kickback.`]
           .filter(Boolean)
           .join(' ')
-      : isBackwardToEncoding && preserveApprovals && currentStatus !== 'rejected'
+      : isBackwardToEncoding && keepApprovals
         ? [normalizedNotes, 'Returned as a minor fix — earlier-stage approvals preserved.'].filter(Boolean).join(' ')
         : normalizedNotes
 
