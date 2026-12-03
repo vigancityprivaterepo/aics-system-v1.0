@@ -37,8 +37,8 @@ function isCho(req: any) {
   return req.user?.role === 'city_health_office'
 }
 
-// Approve, disapprove, delete and the DOCX download belong to the Mayor and
-// administrators. There is no Mayor role, so the Mayor is recognised by position
+// Approve, disapprove and delete belong to the Mayor and administrators (the DOCX
+// download too, plus City Health Office for ambulance requests). There is no Mayor role, so the Mayor is recognised by position
 // (matching how mayorSignatureUrl finds the Mayor's signature).
 function canManageVehicleRequests(user: { role?: string; position?: string | null } | undefined) {
   if (!user) return false
@@ -51,8 +51,24 @@ function assertCanManage(req: any, action: string) {
   if (!canManageVehicleRequests(req.user)) throw new HttpError(403, `Only the Mayor or an administrator can ${action} vehicle requests.`)
 }
 
+// City Health Office sees every ambulance request, plus anything the user filed.
+function choVisibleWhere(req: any): Prisma.VehicleRequestWhereInput {
+  return isCho(req) ? { OR: [{ vehicleType: 'ambulance' }, { createdById: req.user.id }] } : {}
+}
+
+function canDownloadRequest(req: any, row: { vehicleType: string; createdById: string | null }) {
+  if (canManageVehicleRequests(req.user)) return true
+  if (isCho(req)) return row.vehicleType === 'ambulance' || row.createdById === req.user.id
+  const department = String(req.user?.department ?? '').trim().toLowerCase()
+  return department === 'city health office' && row.vehicleType === 'ambulance'
+}
+
+function canEditRequest(req: any, row: { createdById: string | null }) {
+  return isCho(req) && row.createdById === req.user.id
+}
+
 function assertChoCanView(req: any, row: any) {
-  if (isCho(req) && row.vehicleType !== 'ambulance') throw new HttpError(403, 'City Health Office can only access ambulance requests.')
+  if (isCho(req) && row.vehicleType !== 'ambulance' && row.createdById !== req.user.id) throw new HttpError(403, 'City Health Office can only access ambulance requests.')
 }
 
 async function mayorSignatureUrl() {
@@ -74,7 +90,7 @@ function serialize(row: any) {
 
 router.get('/options', asyncHandler(async (req, res) => {
   const rows = await prisma.vehicleRequest.findMany({
-    where: isCho(req) ? { createdById: req.user?.id } : undefined,
+    where: choVisibleWhere(req),
     select: { office: true, address: true, purpose: true, destination: true }, orderBy: { updatedAt: 'desc' }, take: 500,
   })
   const unique = (field: keyof typeof rows[number]) => [...new Set(rows.map((row) => row[field]).filter(Boolean))].slice(0, 50)
@@ -83,7 +99,7 @@ router.get('/options', asyncHandler(async (req, res) => {
 
 router.get('/pending-count', asyncHandler(async (req, res) => {
   const count = await prisma.vehicleRequest.count({
-    where: { status: 'pending_admin', ...(isCho(req) ? { createdById: req.user?.id } : {}) },
+    where: { status: 'pending_admin', ...choVisibleWhere(req) },
   })
   res.json({ count })
 }))
@@ -94,7 +110,7 @@ router.get('/', asyncHandler(async (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit) || 15, 1), 100)
   const page = Math.max(Number(req.query.page) || 1, 1)
   const where: Prisma.VehicleRequestWhereInput = {
-    ...(isCho(req) ? { createdById: req.user?.id } : {}),
+    AND: [choVisibleWhere(req)],
     ...(status ? { status: status as any } : {}),
     ...(search ? { OR: [
       { requestNumber: { contains: search, mode: 'insensitive' } }, { requestedBy: { contains: search, mode: 'insensitive' } },
@@ -109,7 +125,7 @@ router.get('/', asyncHandler(async (req, res) => {
       orderBy: { createdAt: 'desc' }, skip: (page - 1) * limit, take: limit,
     }),
   ])
-  res.json({ total, page, limit, canManage: canManageVehicleRequests(req.user), requests: requests.map(serialize) })
+  res.json({ total, page, limit, canManage: canManageVehicleRequests(req.user), requests: requests.map((row) => ({ ...serialize(row), canDownload: canDownloadRequest(req, row), canEdit: canEditRequest(req, row) })) })
 }))
 
 router.post('/', asyncHandler(async (req, res) => {
@@ -192,6 +208,7 @@ router.put('/:id', asyncHandler(async (req, res) => {
   const body = requestSchema.parse(req.body)
   const current = await prisma.vehicleRequest.findUnique({ where: { id: String(req.params.id) } })
   if (!current) throw new HttpError(404, 'Vehicle request not found.')
+  if (!canEditRequest(req, current)) throw new HttpError(403, 'You can only edit vehicle requests you created.')
   const data = current.status === 'approved'
     ? { remarks: body.remarks }
     : current.status === 'disapproved'
@@ -212,10 +229,9 @@ router.delete('/:id', asyncHandler(async (req, res) => {
 }))
 
 router.get('/:id/document', asyncHandler(async (req, res) => {
-  assertCanManage(req, 'download')
   const row = await prisma.vehicleRequest.findUnique({ where: { id: String(req.params.id) } })
   if (!row) throw new HttpError(404, 'Vehicle request not found.')
-  assertChoCanView(req, row)
+  if (!canDownloadRequest(req, row)) throw new HttpError(403, 'Only the Mayor, an administrator, or City Health Office (ambulance requests only) can download this request.')
   const isApproved = row.status === 'approved' || row.status === 'processed'
   const sigUrl = isApproved ? await mayorSignatureUrl() : null
   const buffer = generateVehicleRequestDocx(row, sigUrl)
