@@ -9,6 +9,7 @@ import { ChevronLeftIcon } from '../../../components/ui/Icons'
 import CaseActionBar from './CaseActionBar'
 import ReturnToEncodingModal from './ReturnToEncodingModal'
 import ReviewerNotesCard from './ReviewerNotesCard'
+import CaseCorrectionsCard from './CaseCorrectionsCard'
 import ReassignCaseModal from './ReassignCaseModal'
 
 const APPROVAL_NEXT = {
@@ -433,6 +434,11 @@ export default function CaseDetailLayout() {
       </div>
 
       <ReviewerNotesCard caseData={caseData} />
+
+      <CaseCorrectionsCard
+        caseData={caseData}
+        onCaseChanged={() => api.get(`/cases/${id}`).then((res) => setCaseData(res.data)).catch(() => {})}
+      />
 
       {(canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
         <CaseActionBar

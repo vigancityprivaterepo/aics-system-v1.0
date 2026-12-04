@@ -8,6 +8,9 @@ const signedReportsDir = resolveFromUploads('signed-reports')
 const esignDir = resolveFromUploads('e-signatures')
 const portalApplicationsDir = resolveFromUploads('portal-applications')
 const profilePhotosDir = resolveFromUploads('profile-photos')
+// Not reachable through the /uploads static route (see app.ts); served only by
+// the case attachment endpoints, which check access.
+const caseAttachmentsDir = resolveFromUploads('case-attachments')
 
 /** Called once at server startup — not on every request. */
 export function initStorageDirs() {
@@ -16,6 +19,15 @@ export function initStorageDirs() {
   fs.mkdirSync(esignDir, { recursive: true })
   fs.mkdirSync(portalApplicationsDir, { recursive: true })
   fs.mkdirSync(profilePhotosDir, { recursive: true })
+  fs.mkdirSync(caseAttachmentsDir, { recursive: true })
+}
+
+export function caseAttachmentDirectory(): string {
+  return caseAttachmentsDir
+}
+
+export function caseAttachmentAbsolutePath(storedName: string): string {
+  return path.join(caseAttachmentsDir, path.basename(storedName))
 }
 
 export function signedGlDirectory(): string {

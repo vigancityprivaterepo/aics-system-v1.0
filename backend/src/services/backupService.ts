@@ -171,6 +171,8 @@ async function exportDatabase() {
     adminAuditLogs,
     caseStatusLogs,
     idempotencyKeys,
+    caseAttachments,
+    caseFieldCorrections,
   ] = await Promise.all([
     prisma.user.findMany(),
     prisma.applicant.findMany(),
@@ -194,6 +196,8 @@ async function exportDatabase() {
     safeFindMany('admin audit logs', () => prisma.adminAuditLog.findMany(), 'public.admin_audit_logs'),
     prisma.caseStatusLog.findMany(),
     safeFindMany('idempotency keys', () => prisma.idempotencyKey.findMany(), 'public.idempotency_keys'),
+    safeFindMany('case attachments', () => prisma.caseAttachment.findMany(), 'public.case_attachments'),
+    safeFindMany('case field corrections', () => prisma.caseFieldCorrection.findMany(), 'public.case_field_corrections'),
   ])
 
   return {
@@ -219,6 +223,8 @@ async function exportDatabase() {
     adminAuditLogs,
     caseStatusLogs,
     idempotencyKeys,
+    caseAttachments,
+    caseFieldCorrections,
   }
 }
 
@@ -241,6 +247,8 @@ async function buildBackupSnapshot(filename: string): Promise<BackupSnapshot> {
 async function truncateApplicationTables(tx: Prisma.TransactionClient) {
   const availableTables = await existingPublicTables()
   const truncateOrder = [
+    'case_field_corrections',
+    'case_attachments',
     'applicant_application_documents',
     'applicant_applications',
       'case_approvals',
@@ -331,6 +339,13 @@ async function importDatabase(payload: BackupDbPayload) {
         responseBody: item.responseBody === null ? Prisma.JsonNull : item.responseBody,
       })),
     }), 'public.idempotency_keys')
+    // Older backups predate these tables.
+    if (payload.caseAttachments?.length) {
+      await safeCreateMany('case attachments', () => tx.caseAttachment.createMany({ data: payload.caseAttachments }), 'public.case_attachments')
+    }
+    if (payload.caseFieldCorrections?.length) {
+      await safeCreateMany('case field corrections', () => tx.caseFieldCorrection.createMany({ data: payload.caseFieldCorrections }), 'public.case_field_corrections')
+    }
   }, {
     // A full restore rewrites every table in one transaction; Prisma's default
     // 5s interactive-transaction timeout is far too short once the data grows.

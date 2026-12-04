@@ -218,6 +218,8 @@ model Case {
   applicantApplication ApplicantApplication?
   statusLogs         CaseStatusLog[]
   approvals          CaseApproval[]
+  attachments        CaseAttachment[]
+  fieldCorrections   CaseFieldCorrection[]
 
   @@index([assistanceType, status])
   @@index([isArchived, status])
@@ -674,6 +676,52 @@ model ClientDedupEvent {
   @@index([targetClientId, createdAt])
   @@index([applicantId, createdAt])
   @@map("client_dedup_events")
+}
+
+// Receipts and other supporting documents for a case. Stored outside the public
+// /uploads route and served only through the case attachment endpoints.
+// Deleting only hides a file (deletedAt), so evidence behind a correction stays.
+model CaseAttachment {
+  id             String    @id @default(uuid()) @db.Uuid
+  caseId         String    @map("case_id") @db.Uuid
+  originalName   String    @map("original_name") @db.VarChar(255)
+  storedName     String    @unique @map("stored_name") @db.VarChar(255)
+  mimeType       String    @map("mime_type") @db.VarChar(100)
+  sizeBytes      Int       @map("size_bytes")
+  sha256         String    @db.VarChar(64)
+  note           String?   @db.VarChar(500)
+  uploadedById   String?   @map("uploaded_by_id") @db.Uuid
+  uploadedByName String?   @map("uploaded_by_name") @db.VarChar(200)
+  uploadedAt     DateTime  @default(now()) @map("uploaded_at") @db.Timestamptz(6)
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
+  deletedById    String?   @map("deleted_by_id") @db.Uuid
+  deletedByName  String?   @map("deleted_by_name") @db.VarChar(200)
+
+  case           Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, uploadedAt])
+  @@map("case_attachments")
+}
+
+// Admin corrections made to a case without moving it through the workflow
+// (status, signatures and cooldown stay as they were). Rows are never edited.
+model CaseFieldCorrection {
+  id            String     @id @default(uuid()) @db.Uuid
+  caseId        String     @map("case_id") @db.Uuid
+  field         String     @db.VarChar(50)
+  oldValue      String?    @map("old_value")
+  newValue      String?    @map("new_value")
+  reason        String
+  attachmentIds String[]   @default([]) @map("attachment_ids") @db.Uuid
+  caseStatus    CaseStatus @map("case_status")
+  changedById   String?    @map("changed_by_id") @db.Uuid
+  changedByName String?    @map("changed_by_name") @db.VarChar(200)
+  changedAt     DateTime   @default(now()) @map("changed_at") @db.Timestamptz(6)
+
+  case          Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, changedAt])
+  @@map("case_field_corrections")
 }
 
 // Full copy of a case taken just before it is deleted, so a deletion can be

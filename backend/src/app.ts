@@ -77,6 +77,8 @@ app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'))
 app.use('/uploads', (req, res, next) => {
   // Profile photos are intended for staff UI display without per-request auth headers.
   if (req.path.startsWith('/profile-photos/')) return next()
+  // Case attachments are only served by /api/cases/:id/attachments, which checks access.
+  if (req.path.toLowerCase().startsWith('/case-attachments')) return res.status(404).json({ message: 'Route not found' })
 
   const authHeader = req.headers.authorization
   if (!authHeader?.startsWith('Bearer ')) return res.status(401).json({ message: 'Unauthorized' })

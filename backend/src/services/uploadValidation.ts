@@ -8,6 +8,7 @@ type UploadPolicy = {
   label: string
   allowedKinds: UploadKind[]
   allowedExtensions: string[]
+  typesLabel?: string
 }
 
 type UploadValidationResult = {
@@ -22,7 +23,13 @@ const kindMimeType: Record<UploadKind, string> = {
   webp: 'image/webp',
 }
 
-const policies: Record<'portalDocument' | 'eSignature' | 'signedGl' | 'profilePhoto', UploadPolicy> = {
+const policies: Record<'portalDocument' | 'eSignature' | 'signedGl' | 'profilePhoto' | 'caseAttachment', UploadPolicy> = {
+  caseAttachment: {
+    label: 'Supporting document',
+    allowedKinds: ['pdf', 'png', 'jpeg'],
+    allowedExtensions: ['.pdf', '.png', '.jpg', '.jpeg'],
+    typesLabel: 'PDF, PNG, or JPG',
+  },
   portalDocument: {
     label: 'Document',
     allowedKinds: ['pdf', 'png', 'jpeg', 'webp'],
@@ -90,7 +97,7 @@ export async function validateStoredUpload(
 
   if (!detectedKind || !policy.allowedKinds.includes(detectedKind) || !policy.allowedExtensions.includes(extension)) {
     await removeStoredUpload(file)
-    throw new HttpError(400, `${policy.label} must be a PDF, PNG, JPG, JPEG, or WEBP file.`)
+    throw new HttpError(400, `${policy.label} must be a ${policy.typesLabel ?? 'PDF, PNG, JPG, JPEG, or WEBP'} file.`)
   }
 
   const declaredMime = String(file.mimetype || '').toLowerCase()

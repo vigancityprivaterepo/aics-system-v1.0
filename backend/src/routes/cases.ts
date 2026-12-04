@@ -11,6 +11,7 @@ import { getMedicines, saveMedicines, deleteMedicine } from '../controllers/case
 import { getRequirements, updateRequirements, patchRequirement } from '../controllers/caseRequirementController.js'
 import { getBurial, updateBurial, uploadBurialGl, getHospital, updateHospital, uploadHospitalGl, updateMedical, uploadMedicalGl, updateEyeglass, updatePlain } from '../controllers/caseDetailsController.js'
 import { resolveFromUploads } from '../utils/paths.js'
+import { correctCaseAmount, deleteCaseAttachment, downloadCaseAttachment, getCaseCorrections, receiveCaseAttachments, uploadCaseAttachments } from '../controllers/caseCorrectionController.js'
 
 const router = Router()
 
@@ -41,6 +42,13 @@ router.patch('/:id/status', asyncHandler(updateStatus))
 router.patch('/:id/cancel', requireAuth, requireRole(['admin']), asyncHandler(cancelCase))
 router.patch('/:id/reassign', requireAuth, requireRole(['admin']), asyncHandler(reassignCase))
 router.patch('/:id/sync-preparer-name', requireAuth, requireRole(['admin']), asyncHandler(syncPreparerName))
+
+// ── Corrections & supporting documents ───────────────────────────────────────
+router.get('/:id/corrections', requireAuth, asyncHandler(getCaseCorrections))
+router.patch('/:id/amount', requireAuth, requireRole(['admin']), asyncHandler(correctCaseAmount))
+router.post('/:id/attachments', requireAuth, receiveCaseAttachments, asyncHandler(uploadCaseAttachments))
+router.get('/:id/attachments/:attachmentId', requireAuth, asyncHandler(downloadCaseAttachment))
+router.delete('/:id/attachments/:attachmentId', requireAuth, requireRole(['admin']), asyncHandler(deleteCaseAttachment))
 
 // ── Requirements ────────────────────────────────────────────────────────────
 router.get('/:id/requirements', asyncHandler(getRequirements))
