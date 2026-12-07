@@ -1,4 +1,4 @@
-import { ArrowRightIcon, XIcon } from '../../../components/ui/Icons'
+import { ArrowRightIcon, CheckCircleIcon, XIcon } from '../../../components/ui/Icons'
 import { formatDate, formatDateTime } from '../../../lib/utils'
 
 const APPROVAL_FLOW = ['for_review', 'recommending_approval', 'for_approval']
@@ -26,11 +26,11 @@ export default function CaseActionBar({
   if (status === 'released') {
     if (!caseData.releasedAt) return null
     return (
-      <div className="card mb-4 flex items-center gap-3 border-l-4 border-emerald-600">
-        <div className="text-sm">
-          <p className="font-semibold text-slate-800">Released on {formatDateTime(caseData.releasedAt)}</p>
-          {caseData.releasedByName && <p className="text-slate-500">by {caseData.releasedByName}</p>}
-        </div>
+      <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm">
+        <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-600" />
+        <span className="font-semibold text-emerald-800">Released</span>
+        <span className="text-slate-700">{formatDateTime(caseData.releasedAt)}</span>
+        {caseData.releasedByName && <span className="text-slate-500">by {caseData.releasedByName}</span>}
       </div>
     )
   }

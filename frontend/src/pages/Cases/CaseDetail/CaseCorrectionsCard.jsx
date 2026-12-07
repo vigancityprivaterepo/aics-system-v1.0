@@ -265,9 +265,9 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
             </span>
           )}
           {permissions.canEditAmount && (
-            <button type="button" onClick={() => setEditing(true)} className="inline-flex items-center gap-1 text-xs font-medium text-brand-green underline-offset-2 hover:underline">
+            <button type="button" onClick={() => setEditing(true)} className="inline-flex items-center gap-1 rounded-md bg-red-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-1">
               <EditIcon className="h-3.5 w-3.5" />
-              Correct
+              Correct amount
             </button>
           )}
         </div>
@@ -284,9 +284,9 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
           {permissions.canUpload && (
             <>
               <input ref={fileInput} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => pickFiles(e.target.files)} />
-              <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} title={uploadHint} className="inline-flex items-center gap-1 text-xs font-medium text-brand-green underline-offset-2 hover:underline disabled:opacity-50">
+              <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} title={uploadHint} className="inline-flex items-center gap-1 rounded-md bg-brand-green px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-brand-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-1 disabled:opacity-50">
                 <UploadIcon className="h-3.5 w-3.5" />
-                Upload
+                Upload documents
               </button>
             </>
           )}
