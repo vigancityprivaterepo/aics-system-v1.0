@@ -354,58 +354,83 @@ export default function CaseDetailLayout() {
         </div>
       </div>
 
-      <div className="card mb-4">
-        <CaseStepper
-          status={caseData.status}
-          onStepClick={handleStepperClick}
-          isStepClickable={canClickStepperStep}
-          steps={[
-            { key: 'intake', label: 'Client Profile' },
-            { key: 'encoding', label: 'Case Study' },
-            { key: 'for_review', label: 'For Review' },
-            { key: 'recommending_approval', label: 'Recommending' },
-            { key: 'for_approval', label: 'For Approval' },
-            { key: 'approved', label: 'Approved' },
-            { key: 'released', label: 'Released' },
-          ]}
-        />
-      </div>
-
       {(() => {
-        // Only what the stepper, status badge and action bar do not already show:
-        // the due date, blockers and portal documents. Nothing is shown when empty.
-        const showActionBar = canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || permissions.canCancel
+        // Workflow guidance sits beside the stepper: the next action, due date,
+        // blockers and portal documents. Keyed on status so it animates in again
+        // whenever the case moves to another stage.
         const isClosed = ['released', 'cancelled'].includes(caseData.status)
         const showDue = !!caseData.dueAt && !isClosed
         const blockers = caseData.blockers ?? []
         const portalDocs = caseData.portalApplicationDocuments ?? []
-        const showNextAction = !showActionBar && !isClosed && !!caseData.nextAction
-        if (!showDue && !blockers.length && !portalDocs.length && !showNextAction) return null
+        const showNextAction = !isClosed && !!caseData.nextAction
+        const hasGuidance = showDue || blockers.length > 0 || portalDocs.length > 0 || showNextAction
         const due = showDue ? formatDateTime(caseData.dueAt) : null
+        const lines = []
+        if (showNextAction) {
+          lines.push(
+            <p key="next" className="text-sm font-medium text-slate-800">{caseData.nextAction}</p>
+          )
+        }
+        if (showDue) {
+          lines.push(
+            <p key="due" className={`flex items-center gap-1.5 text-sm ${caseData.overdue ? 'font-medium text-red-700' : 'text-slate-600'}`}>
+              {caseData.overdue
+                ? <AlertTriangleIcon className="h-4 w-4 shrink-0 motion-safe:animate-pulse" />
+                : <ClockIcon className="h-4 w-4 shrink-0" />}
+              <span>{caseData.overdue ? `Overdue since ${due}` : `Due ${due}`}</span>
+            </p>
+          )
+        }
+        if (blockers.length > 0) {
+          lines.push(
+            <p key="blockers" className="flex items-start gap-1.5 text-sm text-amber-800" title={blockers.join(' · ')}>
+              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <span className="line-clamp-2">
+                <span className="font-medium">{blockers.length} blocker{blockers.length === 1 ? '' : 's'}:</span> {blockers.join(' · ')}
+              </span>
+            </p>
+          )
+        }
+        if (portalDocs.length > 0) {
+          lines.push(
+            <p key="portal" className="flex items-start gap-1.5 text-sm text-slate-600" title="Uploaded in the portal before the staff case was created">
+              <FileTextIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <span className="line-clamp-2">
+                <span className="font-medium">Portal documents:</span> {portalDocs.map((document) => document.documentType).join(', ')}
+              </span>
+            </p>
+          )
+        }
         return (
-          <div className="mb-4 space-y-1.5 text-sm">
-            {(showDue || showNextAction) && (
-              <p className={`flex flex-wrap items-center gap-x-2 ${caseData.overdue ? 'font-medium text-red-700' : 'text-slate-600'}`}>
-                {showDue && (caseData.overdue ? <AlertTriangleIcon className="h-4 w-4 shrink-0" /> : <ClockIcon className="h-4 w-4 shrink-0" />)}
-                {showDue && <span>{caseData.overdue ? `Overdue since ${due}` : `Due ${due}`}</span>}
-                {showNextAction && <span className="text-slate-600">{showDue ? '· ' : ''}{caseData.nextAction}</span>}
-              </p>
-            )}
-            {blockers.length > 0 && (
-              <p className="flex items-start gap-2 text-amber-800">
-                <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  <span className="font-medium">{blockers.length} blocker{blockers.length === 1 ? '' : 's'}:</span> {blockers.join(' · ')}
-                </span>
-              </p>
-            )}
-            {portalDocs.length > 0 && (
-              <p className="flex items-start gap-2 text-slate-600" title="Uploaded in the portal before the staff case was created">
-                <FileTextIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  <span className="font-medium">Portal documents:</span> {portalDocs.map((document) => document.documentType).join(', ')}
-                </span>
-              </p>
+          <div className="card mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+            <div className="min-w-0 lg:flex-initial">
+              <CaseStepper
+                status={caseData.status}
+                onStepClick={handleStepperClick}
+                isStepClickable={canClickStepperStep}
+                steps={[
+                  { key: 'intake', label: 'Client Profile' },
+                  { key: 'encoding', label: 'Case Study' },
+                  { key: 'for_review', label: 'For Review' },
+                  { key: 'recommending_approval', label: 'Recommending' },
+                  { key: 'for_approval', label: 'For Approval' },
+                  { key: 'approved', label: 'Approved' },
+                  { key: 'released', label: 'Released' },
+                ]}
+              />
+            </div>
+            {hasGuidance && (
+              <div
+                key={caseData.status}
+                className="min-w-0 space-y-1.5 border-t border-slate-200 pt-3 lg:flex-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
+              >
+                <p className="text-xs font-semibold text-slate-500 motion-safe:animate-guide-in">Next step</p>
+                {lines.map((line, index) => (
+                  <div key={line.key} className="motion-safe:animate-guide-in" style={{ animationDelay: `${(index + 1) * 80}ms` }}>
+                    {line}
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         )
