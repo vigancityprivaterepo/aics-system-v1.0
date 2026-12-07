@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import api from '../../../lib/api'
-import { formatClientName } from '../../../lib/utils'
+import { formatClientName, formatDateTime } from '../../../lib/utils'
 import CaseStepper from '../../../components/CaseStepper'
 import StatusBadge from '../../../components/ui/StatusBadge'
-import { ChevronLeftIcon } from '../../../components/ui/Icons'
+import { AlertTriangleIcon, ChevronLeftIcon, ClockIcon, FileTextIcon } from '../../../components/ui/Icons'
 import CaseActionBar from './CaseActionBar'
 import ReturnToEncodingModal from './ReturnToEncodingModal'
 import ReviewerNotesCard from './ReviewerNotesCard'
@@ -41,19 +41,6 @@ const TYPE_BADGE_CLASS = {
   eyeglass: 'badge-amber',
   plain: 'badge-slate',
   burial: 'badge-slate',
-}
-
-const QUEUE_LABELS = {
-  needs_intake: 'Needs Intake',
-  needs_encoding: 'Needs Encoding',
-  ready_for_review: 'Ready for Review',
-  waiting_for_recommender: 'Waiting for Recommender',
-  waiting_for_approver: 'Waiting for Approver',
-  approved_preparing: 'Approved - Preparing',
-  ready_for_release: 'Ready for Release',
-  blocked_incomplete: 'Blocked / Incomplete',
-  released: 'Released',
-  cancelled: 'Cancelled',
 }
 
 function statusLabel(status) {
@@ -389,49 +376,45 @@ export default function CaseDetailLayout() {
         />
       </div>
 
-      <div className="card mb-4 border-slate-300 bg-white">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Workflow Guidance</p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded border border-slate-900 px-2.5 py-0.5 text-xs font-medium text-slate-900">
-                {QUEUE_LABELS[caseData.queue] || caseData.queue}
-              </span>
-              {caseData.overdue ? <span className="inline-flex items-center rounded border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700">Overdue</span> : null}
-              {caseData.status === 'encoding' && caseData.readyForReview && caseData.queue !== 'ready_for_review' ? <span className="inline-flex items-center rounded border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700">Ready for Review</span> : null}
-            </div>
-            <p className="mt-3 text-sm text-slate-900">{caseData.nextAction}</p>
-            {caseData.dueAt ? (
-              <p className="mt-1 text-xs text-slate-600">Due by {new Date(caseData.dueAt).toLocaleString()}</p>
-            ) : null}
-          </div>
-          {!!caseData.blockers?.length && (
-            <div className="min-w-0 lg:max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Current Blockers</p>
-              <ul className="mt-2 space-y-1 text-sm text-slate-800">
-                {caseData.blockers.map((blocker) => (
-                  <li key={blocker}>• {blocker}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-        {!!caseData.portalApplicationDocuments?.length && (
-          <div className="mt-4 border-t border-slate-200 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Portal Submitted Documents</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {caseData.portalApplicationDocuments.map((document) => (
-                <span key={document.id} className="inline-flex items-center rounded border border-slate-300 px-2.5 py-0.5 text-xs font-medium text-slate-800">
-                  {document.documentType}
+      {(() => {
+        // Only what the stepper, status badge and action bar do not already show:
+        // the due date, blockers and portal documents. Nothing is shown when empty.
+        const showActionBar = canManageWorkflow || permissions.canRelease || permissions.canReturnApproved
+        const isClosed = ['released', 'cancelled'].includes(caseData.status)
+        const showDue = !!caseData.dueAt && !isClosed
+        const blockers = caseData.blockers ?? []
+        const portalDocs = caseData.portalApplicationDocuments ?? []
+        const showNextAction = !showActionBar && !isClosed && !!caseData.nextAction
+        if (!showDue && !blockers.length && !portalDocs.length && !showNextAction) return null
+        const due = showDue ? formatDateTime(caseData.dueAt) : null
+        return (
+          <div className="mb-4 space-y-1.5 text-sm">
+            {(showDue || showNextAction) && (
+              <p className={`flex flex-wrap items-center gap-x-2 ${caseData.overdue ? 'font-medium text-red-700' : 'text-slate-600'}`}>
+                {showDue && (caseData.overdue ? <AlertTriangleIcon className="h-4 w-4 shrink-0" /> : <ClockIcon className="h-4 w-4 shrink-0" />)}
+                {showDue && <span>{caseData.overdue ? `Overdue since ${due}` : `Due ${due}`}</span>}
+                {showNextAction && <span className="text-slate-600">{showDue ? '· ' : ''}{caseData.nextAction}</span>}
+              </p>
+            )}
+            {blockers.length > 0 && (
+              <p className="flex items-start gap-2 text-amber-800">
+                <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  <span className="font-medium">{blockers.length} blocker{blockers.length === 1 ? '' : 's'}:</span> {blockers.join(' · ')}
                 </span>
-              ))}
-            </div>
-            <p className="mt-2 text-xs text-slate-500">
-              These were uploaded in the portal before the staff case was created.
-            </p>
+              </p>
+            )}
+            {portalDocs.length > 0 && (
+              <p className="flex items-start gap-2 text-slate-600" title="Uploaded in the portal before the staff case was created">
+                <FileTextIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  <span className="font-medium">Portal documents:</span> {portalDocs.map((document) => document.documentType).join(', ')}
+                </span>
+              </p>
+            )}
           </div>
-        )}
-      </div>
+        )
+      })()}
 
       <ReviewerNotesCard caseData={caseData} />
 
