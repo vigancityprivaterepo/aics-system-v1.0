@@ -295,11 +295,6 @@ export default function CaseDetailLayout() {
             <ChevronLeftIcon className="h-4 w-4" />
             Back to Cases
           </button>
-          {permissions.canCancel && (
-            <button onClick={handleCancelCase} disabled={actionLoading} className="portal-button-red text-sm">
-              Cancel / Void Case
-            </button>
-          )}
         </div>
         <div>
           <p className="portal-kicker">Case File</p>
@@ -379,7 +374,7 @@ export default function CaseDetailLayout() {
       {(() => {
         // Only what the stepper, status badge and action bar do not already show:
         // the due date, blockers and portal documents. Nothing is shown when empty.
-        const showActionBar = canManageWorkflow || permissions.canRelease || permissions.canReturnApproved
+        const showActionBar = canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || permissions.canCancel
         const isClosed = ['released', 'cancelled'].includes(caseData.status)
         const showDue = !!caseData.dueAt && !isClosed
         const blockers = caseData.blockers ?? []
@@ -418,7 +413,7 @@ export default function CaseDetailLayout() {
 
       <ReviewerNotesCard caseData={caseData} />
 
-      {(canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
+      {(canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || permissions.canCancel || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
         <CaseActionBar
           caseData={caseData}
           canManageWorkflow={canManageWorkflow}
@@ -428,6 +423,7 @@ export default function CaseDetailLayout() {
           onSubmitForReview={handleSubmitForReview}
           onApprovalStage={handleApprovalStage}
           onReturnToEncoding={() => setReturnToEncodingOpen(true)}
+          onCancelCase={handleCancelCase}
         />
       ) : null}
 

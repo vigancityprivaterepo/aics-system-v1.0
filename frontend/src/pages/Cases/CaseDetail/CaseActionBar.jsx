@@ -17,10 +17,22 @@ export default function CaseActionBar({
   onSubmitForReview,
   onApprovalStage,
   onReturnToEncoding,
+  onCancelCase,
 }) {
   const { status } = caseData
   const blockerCount = caseData.blockers?.length || 0
   const canRelease = !!caseData.permissions?.canRelease
+  // Admin-only and destructive, so it is outlined rather than solid red, which
+  // would make it look like the Disapproved decision next to it.
+  const cancelButton = caseData.permissions?.canCancel && onCancelCase ? (
+    <button
+      onClick={onCancelCase}
+      disabled={actionLoading}
+      className="portal-button-secondary border-red-300 text-sm text-red-700 hover:bg-red-50"
+    >
+      Cancel / Void
+    </button>
+  ) : null
   const rejectionApproval = Object.values(caseData.approvals ?? {}).find((approval) => approval?.action === 'rejected')
 
   if (status === 'released') {
@@ -31,6 +43,15 @@ export default function CaseActionBar({
         <span className="font-semibold text-emerald-800">Released</span>
         <span className="text-slate-700">{formatDateTime(caseData.releasedAt)}</span>
         {caseData.releasedByName && <span className="text-slate-500">by {caseData.releasedByName}</span>}
+        {cancelButton && (
+          <button
+            onClick={onCancelCase}
+            disabled={actionLoading}
+            className="ml-auto text-xs font-medium text-red-700 underline-offset-2 hover:underline disabled:opacity-50"
+          >
+            Cancel / Void
+          </button>
+        )}
       </div>
     )
   }
@@ -71,28 +92,34 @@ export default function CaseActionBar({
               </div>
             )}
           </div>
-          {canManageWorkflow && (
-            <button
-              onClick={() => onTransition('encoding')}
-              disabled={actionLoading}
-              className="portal-button-secondary text-sm"
-            >
-              {actionLoading ? 'Reopening...' : 'Re-open Case'}
-            </button>
-          )}
+          <div className="flex flex-wrap gap-2">
+            {cancelButton}
+            {canManageWorkflow && (
+              <button
+                onClick={() => onTransition('encoding')}
+                disabled={actionLoading}
+                className="portal-button-secondary text-sm"
+              >
+                {actionLoading ? 'Reopening...' : 'Re-open Case'}
+              </button>
+            )}
+          </div>
         </>
       )}
       {canManageWorkflow && status === 'intake' && (
         <>
           <p className="text-sm text-slate-600">Confirm intake is complete, then proceed directly to case study.</p>
-          <button
-            onClick={() => onTransition('encoding')}
-            disabled={actionLoading}
-            className="portal-button-primary text-sm"
-          >
-            {actionLoading ? 'Saving...' : 'Continue to Case Study'}
-            <ArrowRightIcon className="h-4 w-4" />
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {cancelButton}
+            <button
+              onClick={() => onTransition('encoding')}
+              disabled={actionLoading}
+              className="portal-button-primary text-sm"
+            >
+              {actionLoading ? 'Saving...' : 'Continue to Case Study'}
+              <ArrowRightIcon className="h-4 w-4" />
+            </button>
+          </div>
         </>
       )}
 
@@ -105,7 +132,8 @@ export default function CaseActionBar({
                 : `${blockerCount} blocker${blockerCount === 1 ? '' : 's'} must be resolved before review, unless you submit with an override reason.`}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            {cancelButton}
             <button
               onClick={() => onTransition('intake')}
               disabled={actionLoading}
@@ -134,7 +162,8 @@ export default function CaseActionBar({
                 ? 'Recommending approval decision is required for final approver routing.'
                 : 'Final approver decision is required before release.'}
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            {cancelButton}
             <button
               onClick={onReturnToEncoding}
               disabled={actionLoading}
@@ -170,6 +199,7 @@ export default function CaseActionBar({
               : 'This case is approved and awaiting release by an administrative employee.'}
           </p>
           <div className="flex flex-wrap gap-2">
+            {cancelButton}
             {caseData.permissions?.canReturnApproved && (
               <button
                 onClick={onReturnToEncoding}

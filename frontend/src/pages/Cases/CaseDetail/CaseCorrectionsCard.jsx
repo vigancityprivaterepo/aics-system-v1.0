@@ -148,7 +148,8 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
   const [pendingFiles, setPendingFiles] = useState([])
   const [note, setNote] = useState('')
   const [editing, setEditing] = useState(false)
-  const [open, setOpen] = useState(false)
+  // null = automatic: the list is shown whenever the case has documents.
+  const [openChoice, setOpenChoice] = useState(null)
   const fileInput = useRef(null)
   const caseId = caseData?.id
 
@@ -170,6 +171,7 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
   const docName = (id) => attachments.find((doc) => doc.id === id)?.originalName || 'removed document'
   const latestCorrection = corrections.find((row) => row.field === 'amount')
   const hasDetails = attachments.length > 0 || corrections.length > 0
+  const open = openChoice ?? attachments.length > 0
   const uploadHint = `PDF, JPG or PNG, up to ${fileSize(limits.maxFileBytes)} each, ${limits.maxFilesPerUpload} files at a time`
 
   const resetPicker = () => {
@@ -204,7 +206,7 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
       await api.post(`/cases/${caseId}/attachments`, form, { timeout: 120000 })
       toast.success(pendingFiles.length === 1 ? 'Document uploaded.' : `${pendingFiles.length} documents uploaded.`)
       resetPicker()
-      setOpen(true)
+      setOpenChoice(true)
       await load()
     } catch (err) {
       toast.error(err.response?.data?.message || 'Upload failed.')
@@ -274,7 +276,7 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
 
         <div className="flex items-center gap-3">
           {hasDetails ? (
-            <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-900">
+            <button type="button" onClick={() => setOpenChoice(!open)} aria-expanded={open} className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-900">
               Documents ({attachments.length}){corrections.length ? ` · History (${corrections.length})` : ''}
               {open ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />}
             </button>
