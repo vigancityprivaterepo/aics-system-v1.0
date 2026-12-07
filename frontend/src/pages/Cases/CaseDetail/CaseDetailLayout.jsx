@@ -398,7 +398,7 @@ export default function CaseDetailLayout() {
                 {QUEUE_LABELS[caseData.queue] || caseData.queue}
               </span>
               {caseData.overdue ? <span className="inline-flex items-center rounded border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700">Overdue</span> : null}
-              {caseData.readyForReview && caseData.queue !== 'ready_for_review' ? <span className="inline-flex items-center rounded border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700">Ready for Review</span> : null}
+              {caseData.status === 'encoding' && caseData.readyForReview && caseData.queue !== 'ready_for_review' ? <span className="inline-flex items-center rounded border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-700">Ready for Review</span> : null}
             </div>
             <p className="mt-3 text-sm text-slate-900">{caseData.nextAction}</p>
             {caseData.dueAt ? (
@@ -435,11 +435,6 @@ export default function CaseDetailLayout() {
 
       <ReviewerNotesCard caseData={caseData} />
 
-      <CaseCorrectionsCard
-        caseData={caseData}
-        onCaseChanged={() => api.get(`/cases/${id}`).then((res) => setCaseData(res.data)).catch(() => {})}
-      />
-
       {(canManageWorkflow || permissions.canRelease || permissions.canReturnApproved || caseData?.status === 'released' || caseData?.status === 'cancelled') ? (
         <CaseActionBar
           caseData={caseData}
@@ -452,6 +447,11 @@ export default function CaseDetailLayout() {
           onReturnToEncoding={() => setReturnToEncodingOpen(true)}
         />
       ) : null}
+
+      <CaseCorrectionsCard
+        caseData={caseData}
+        onCaseChanged={() => api.get(`/cases/${id}`).then((res) => setCaseData(res.data)).catch(() => {})}
+      />
 
       <ReturnToEncodingModal
         isOpen={returnToEncodingOpen}

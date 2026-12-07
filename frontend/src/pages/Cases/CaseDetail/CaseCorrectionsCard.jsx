@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import api from '../../../lib/api'
 import { formatCurrency, formatDateTime } from '../../../lib/utils'
-import { DownloadIcon, EditIcon, EyeIcon, TrashIcon, UploadIcon, XIcon } from '../../../components/ui/Icons'
+import { ChevronDownIcon, ChevronUpIcon, DownloadIcon, EditIcon, EyeIcon, TrashIcon, UploadIcon, XIcon } from '../../../components/ui/Icons'
 
 const ACCEPT = '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg'
 
@@ -140,12 +140,15 @@ function AmountCorrectionModal({ caseData, attachments, onClose, onSaved }) {
   )
 }
 
-// Supporting documents (receipts etc.) and admin amount corrections for a case.
+// One compact row: amount (with an admin "Correct" link), documents and upload.
+// The document list and correction history open below it only when asked for.
 export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
   const [data, setData] = useState(null)
   const [uploading, setUploading] = useState(false)
+  const [pendingFiles, setPendingFiles] = useState([])
   const [note, setNote] = useState('')
   const [editing, setEditing] = useState(false)
+  const [open, setOpen] = useState(false)
   const fileInput = useRef(null)
   const caseId = caseData?.id
 
@@ -165,33 +168,48 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
   if (!attachments.length && !corrections.length && !permissions.canUpload && !permissions.canEditAmount) return null
 
   const docName = (id) => attachments.find((doc) => doc.id === id)?.originalName || 'removed document'
+  const latestCorrection = corrections.find((row) => row.field === 'amount')
+  const hasDetails = attachments.length > 0 || corrections.length > 0
+  const uploadHint = `PDF, JPG or PNG, up to ${fileSize(limits.maxFileBytes)} each, ${limits.maxFilesPerUpload} files at a time`
 
-  const upload = async (fileList) => {
+  const resetPicker = () => {
+    setPendingFiles([])
+    setNote('')
+    if (fileInput.current) fileInput.current.value = ''
+  }
+
+  const pickFiles = (fileList) => {
     const files = Array.from(fileList || [])
     if (!files.length) return
     if (files.length > limits.maxFilesPerUpload) {
       toast.error(`Upload at most ${limits.maxFilesPerUpload} files at a time.`)
+      resetPicker()
       return
     }
     const tooBig = files.find((file) => file.size > limits.maxFileBytes)
     if (tooBig) {
       toast.error(`${tooBig.name} is larger than ${fileSize(limits.maxFileBytes)}.`)
+      resetPicker()
       return
     }
+    setPendingFiles(files)
+  }
+
+  const upload = async () => {
     const form = new FormData()
-    files.forEach((file) => form.append('files', file))
+    pendingFiles.forEach((file) => form.append('files', file))
     if (note.trim()) form.append('note', note.trim())
     setUploading(true)
     try {
       await api.post(`/cases/${caseId}/attachments`, form, { timeout: 120000 })
-      toast.success(files.length === 1 ? 'Document uploaded.' : `${files.length} documents uploaded.`)
-      setNote('')
+      toast.success(pendingFiles.length === 1 ? 'Document uploaded.' : `${pendingFiles.length} documents uploaded.`)
+      resetPicker()
+      setOpen(true)
       await load()
     } catch (err) {
       toast.error(err.response?.data?.message || 'Upload failed.')
     } finally {
       setUploading(false)
-      if (fileInput.current) fileInput.current.value = ''
     }
   }
 
@@ -233,96 +251,119 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
   }
 
   return (
-    <div className="card mb-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Amount & Supporting Documents</p>
-          <p className="mt-1 text-sm text-slate-700">
-            Amount: <span className="font-semibold text-slate-900">{money(caseData.amount)}</span>
-          </p>
+    <div className="card mb-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div className="flex items-center gap-2">
+          <span className="text-slate-500">Amount</span>
+          <span className="font-semibold text-slate-900">{money(caseData.amount)}</span>
+          {latestCorrection && (
+            <span
+              className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800"
+              title={`Was ${money(latestCorrection.oldValue)}. Corrected by ${latestCorrection.changedByName || 'an administrator'} on ${formatDateTime(latestCorrection.changedAt)}.`}
+            >
+              corrected
+            </span>
+          )}
+          {permissions.canEditAmount && (
+            <button type="button" onClick={() => setEditing(true)} className="inline-flex items-center gap-1 text-xs font-medium text-brand-green underline-offset-2 hover:underline">
+              <EditIcon className="h-3.5 w-3.5" />
+              Correct
+            </button>
+          )}
         </div>
-        {permissions.canEditAmount && (
-          <button type="button" onClick={() => setEditing(true)} className="portal-button-secondary self-start text-sm">
-            <EditIcon className="h-4 w-4" />
-            Correct amount
-          </button>
-        )}
+
+        <div className="flex items-center gap-3">
+          {hasDetails ? (
+            <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-900">
+              Documents ({attachments.length}){corrections.length ? ` · History (${corrections.length})` : ''}
+              {open ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />}
+            </button>
+          ) : (
+            <span className="text-slate-500">Documents (0)</span>
+          )}
+          {permissions.canUpload && (
+            <>
+              <input ref={fileInput} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => pickFiles(e.target.files)} />
+              <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} title={uploadHint} className="inline-flex items-center gap-1 text-xs font-medium text-brand-green underline-offset-2 hover:underline disabled:opacity-50">
+                <UploadIcon className="h-3.5 w-3.5" />
+                Upload
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
+      {pendingFiles.length > 0 && (
+        <div className="mt-3 flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 sm:flex-row sm:items-center">
+          <p className="truncate text-xs text-slate-600 sm:max-w-xs" title={pendingFiles.map((file) => file.name).join(', ')}>
+            {pendingFiles.length === 1 ? pendingFiles[0].name : `${pendingFiles.length} files`}
+          </p>
+          <input
+            type="text"
+            maxLength={500}
+            className="portal-input py-1.5 text-sm sm:flex-1"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Add a note (optional)"
+            autoFocus
+          />
+          <div className="flex gap-2">
+            <button type="button" onClick={resetPicker} disabled={uploading} className="portal-button-secondary px-3 py-1.5 text-xs">Cancel</button>
+            <button type="button" onClick={upload} disabled={uploading} className="portal-button-primary px-3 py-1.5 text-xs">{uploading ? 'Uploading...' : 'Upload'}</button>
+          </div>
+        </div>
+      )}
+
       {data.signedGlPredatesCorrection && (
-        <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           The signed guarantee letter on file was uploaded before the latest amount correction and shows the old amount.
         </p>
       )}
 
-      <div className="mt-4 border-t border-slate-200 pt-4">
-        <p className="text-sm font-semibold text-slate-800">Supporting documents</p>
-        {attachments.length === 0 ? (
-          <p className="mt-1 text-sm text-slate-500">No documents uploaded.</p>
-        ) : (
-          <ul className="mt-2 divide-y divide-slate-100">
-            {attachments.map((doc) => (
-              <li key={doc.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-slate-800">{doc.originalName}</p>
-                  <p className="text-xs text-slate-500">
-                    {fileSize(doc.sizeBytes)} · {doc.uploadedByName || 'Unknown'} · {formatDateTime(doc.uploadedAt)}
-                    {doc.note ? ` · ${doc.note}` : ''}
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-1">
-                  <button type="button" onClick={() => view(doc)} title="View" className="flex h-8 w-8 items-center justify-center rounded text-sky-700 hover:bg-sky-50"><EyeIcon className="h-4 w-4" /></button>
-                  <button type="button" onClick={() => download(doc)} title="Download" className="flex h-8 w-8 items-center justify-center rounded text-emerald-700 hover:bg-emerald-50"><DownloadIcon className="h-4 w-4" /></button>
-                  {permissions.canDelete && (
-                    <button type="button" onClick={() => remove(doc)} title="Remove" className="flex h-8 w-8 items-center justify-center rounded text-red-600 hover:bg-red-50"><TrashIcon className="h-4 w-4" /></button>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+      {open && hasDetails && (
+        <div className="mt-3 border-t border-slate-200 pt-2">
+          {attachments.length > 0 && (
+            <ul className="divide-y divide-slate-100">
+              {attachments.map((doc) => (
+                <li key={doc.id} className="flex items-center justify-between gap-3 py-1.5 text-sm">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-slate-800">{doc.originalName}</p>
+                    <p className="text-xs text-slate-500">
+                      {fileSize(doc.sizeBytes)} · {doc.uploadedByName || 'Unknown'} · {formatDateTime(doc.uploadedAt)}
+                      {doc.note ? ` · ${doc.note}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 gap-1">
+                    <button type="button" onClick={() => view(doc)} title="View" className="flex h-8 w-8 items-center justify-center rounded text-sky-700 hover:bg-sky-50"><EyeIcon className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => download(doc)} title="Download" className="flex h-8 w-8 items-center justify-center rounded text-emerald-700 hover:bg-emerald-50"><DownloadIcon className="h-4 w-4" /></button>
+                    {permissions.canDelete && (
+                      <button type="button" onClick={() => remove(doc)} title="Remove" className="flex h-8 w-8 items-center justify-center rounded text-red-600 hover:bg-red-50"><TrashIcon className="h-4 w-4" /></button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
 
-        {permissions.canUpload && (
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <input
-              type="text"
-              maxLength={500}
-              className="portal-input sm:flex-1"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="Note (optional), e.g. official receipt from pharmacy"
-            />
-            <input ref={fileInput} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => upload(e.target.files)} />
-            <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} className="portal-button-primary shrink-0 text-sm">
-              <UploadIcon className="h-4 w-4" />
-              {uploading ? 'Uploading...' : 'Upload documents'}
-            </button>
-          </div>
-        )}
-        {permissions.canUpload && (
-          <p className="mt-1 text-xs text-slate-400">
-            PDF, JPG or PNG, up to {fileSize(limits.maxFileBytes)} each, {limits.maxFilesPerUpload} files at a time.
-          </p>
-        )}
-      </div>
-
-      {corrections.length > 0 && (
-        <div className="mt-4 border-t border-slate-200 pt-4">
-          <p className="text-sm font-semibold text-slate-800">Correction history</p>
-          <ul className="mt-2 divide-y divide-slate-100">
-            {corrections.map((row) => (
-              <li key={row.id} className="py-2 text-sm">
-                <p className="text-slate-900">
-                  <span className="font-medium">Amount</span>: {money(row.oldValue)} → <span className="font-semibold">{money(row.newValue)}</span>
-                </p>
-                <p className="mt-0.5 whitespace-pre-wrap text-slate-700">{row.reason}</p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {row.changedByName || 'Administrator'} · {formatDateTime(row.changedAt)} · while {row.caseStatus.replace(/_/g, ' ')}
-                  {row.attachmentIds.length ? ` · Documents: ${row.attachmentIds.map(docName).join(', ')}` : ' · No document linked'}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {corrections.length > 0 && (
+            <div className={attachments.length ? 'mt-2 border-t border-slate-100 pt-2' : ''}>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Correction history</p>
+              <ul className="divide-y divide-slate-100">
+                {corrections.map((row) => (
+                  <li key={row.id} className="py-1.5 text-sm">
+                    <p className="text-slate-900">
+                      {money(row.oldValue)} → <span className="font-semibold">{money(row.newValue)}</span>
+                      <span className="text-slate-600"> · {row.reason}</span>
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {row.changedByName || 'Administrator'} · {formatDateTime(row.changedAt)} · while {row.caseStatus.replace(/_/g, ' ')}
+                      {row.attachmentIds.length ? ` · ${row.attachmentIds.map(docName).join(', ')}` : ' · no document linked'}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
 
