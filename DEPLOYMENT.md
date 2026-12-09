@@ -183,7 +183,7 @@ certificate comes from our own root CA rather than a public one.
    ```
    PROXY_BIND_HOST=0.0.0.0
    API_BASE_URL=https://aics.vigan.internal
-   CORS_ORIGIN=https://aics.vigan.internal,https://portal.aics.vigan.internal,https://103.72.59.246:8081,https://103.72.59.246:8082,https://172.22.50.12:8081,https://172.22.50.12:8082
+   CORS_ORIGIN=https://aics.vigan.internal,https://portal.aics.vigan.internal,https://103.72.59.246,https://103.72.59.246:8082,https://172.22.50.12,https://172.22.50.12:8081,https://172.22.50.12:8082
    PORTAL_URL=https://portal.aics.vigan.internal
    ```
 4. Start: `sudo docker compose --env-file .env.production -f docker-compose.production.yml up -d --build`
@@ -193,9 +193,11 @@ certificate comes from our own root CA rather than a public one.
 
 ### Outside access by public IP
 
-Outside users open `https://103.72.59.246:8081` (staff) and `https://103.72.59.246:8082` (portal),
-the same ports the firewall already forwards. Old `http://...:8081` links redirect to https.
+Outside users open `https://103.72.59.246` (staff) and `https://103.72.59.246:8082` (portal).
+The router forwards TCP 80, 443 and 8082 to the server, and replies must return through the
+same WAN line (the router holds two). `http://103.72.59.246` redirects to https.
+Inside the office the staff app is also at `https://172.22.50.12:8081`; 8081 is not forwarded.
 The certificate includes the IPs, but each outside device must install the AICS root CA first
-(`https://103.72.59.246:8081/aics-root-ca.crt`; accept the one-time warning to download it).
+(`https://103.72.59.246/aics-root-ca.crt`; accept the one-time warning to download it).
 Members of the public cannot be asked to do that, so a public applicant portal needs a real
 public domain with a publicly trusted certificate.

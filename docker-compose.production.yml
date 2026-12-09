@@ -37,7 +37,7 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-    # No host port: reached only through the proxy, which owns 8081.
+    # No host port: reached only through the proxy (443).
 
   portal:
     build:
@@ -51,8 +51,10 @@ services:
     # No host port: reached only through the proxy, which owns 8082.
 
   # HTTPS entry point.
-  #   443:  https://aics.vigan.internal and https://portal.aics.vigan.internal
-  #   8081: staff app by IP (https://103.72.59.246:8081)  -> proxy 443
+  #   443:  https://aics.vigan.internal, https://portal.aics.vigan.internal,
+  #         and the staff app by public IP (https://103.72.59.246)
+  #   8081: staff app by LAN IP (https://172.22.50.12:8081) -> proxy 443.
+  #         The router does not forward 8081, so it is LAN-only.
   #   8082: portal by IP    (https://103.72.59.246:8082)  -> proxy 8443
   # Needs deploy/certs from deploy/make-certs.sh. HTTP on port 80 redirects to HTTPS.
   proxy:

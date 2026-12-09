@@ -144,7 +144,6 @@ export default function StepBurialDetails({ caseData, onUpdate, onNext }) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {/* Sub-section: Deceased Information */}
           <div className="sm:col-span-2 mt-2 mb-1 flex items-center gap-2 border-b border-slate-150 pb-2">
-            <span className="text-base">📋</span>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Deceased Information</p>
           </div>
 
@@ -164,7 +163,6 @@ export default function StepBurialDetails({ caseData, onUpdate, onNext }) {
 
           {/* Sub-section: Funeral Home Arrangement */}
           <div className="sm:col-span-2 mt-4 mb-1 flex items-center gap-2 border-b border-slate-150 pb-2">
-            <span className="text-base">⚰️</span>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Funeral Home Arrangement</p>
           </div>
 
@@ -208,7 +206,6 @@ export default function StepBurialDetails({ caseData, onUpdate, onNext }) {
 
           {/* Sub-section: Interment & Representative */}
           <div className="sm:col-span-2 mt-4 mb-1 flex items-center gap-2 border-b border-slate-150 pb-2">
-            <span className="text-base">👤</span>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Interment &amp; Representative</p>
           </div>
 
@@ -261,7 +258,6 @@ export default function StepBurialDetails({ caseData, onUpdate, onNext }) {
 
           {/* Sub-section: Financial Assistance */}
           <div className="sm:col-span-2 mt-4 mb-1 flex items-center gap-2 border-b border-slate-150 pb-2">
-            <span className="text-base">💵</span>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Financial Assistance</p>
           </div>
 

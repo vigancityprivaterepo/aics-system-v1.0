@@ -821,7 +821,6 @@ export default function ApplyPage() {
           {/* Sub-section 1: Deceased Information */}
           <div>
             <div className="mb-3 flex items-center gap-2 border-b-2 border-slate-100 pb-2">
-              <span className="text-lg">📋</span>
               <p className="text-sm font-bold uppercase tracking-wide text-slate-700">Deceased Information</p>
             </div>
             <div className="space-y-4">
@@ -876,7 +875,6 @@ export default function ApplyPage() {
           {/* Sub-section 2: Burial Arrangement */}
           <div>
             <div className="mb-3 flex items-center gap-2 border-b-2 border-slate-100 pb-2">
-              <span className="text-lg">⚰️</span>
               <p className="text-sm font-bold uppercase tracking-wide text-slate-700">Burial Arrangement</p>
             </div>
             <div className="space-y-4">
@@ -942,7 +940,6 @@ export default function ApplyPage() {
           {/* Sub-section 3: Representative / Conforme */}
           <div>
             <div className="mb-3 flex items-center gap-2 border-b-2 border-slate-100 pb-2">
-              <span className="text-lg">👤</span>
               <p className="text-sm font-bold uppercase tracking-wide text-slate-700">Representative / Conforme</p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">

@@ -159,8 +159,6 @@ export default function CaseList() {
   const [searchParams] = useSearchParams()
   const typeParam = searchParams.get('type') ?? ''
   const queueParam = searchParams.get('queue') ?? ''
-  const blockedParam = searchParams.get('blocked') === 'true'
-  const overdueParam = searchParams.get('overdue') === 'true'
   const ownerParam = searchParams.get('owner') ?? ''
   const makerParam = searchParams.get('maker') ?? ''
   const dateFromParam = searchParams.get('dateFrom') ?? ''
@@ -175,11 +173,8 @@ export default function CaseList() {
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [filterTypeInput, setFilterTypeInput] = useState(typeParam)
   const [filterQueue, setFilterQueue] = useState(queueParam)
-  const [filterBlocked, setFilterBlocked] = useState(blockedParam)
-  const [filterOverdue, setFilterOverdue] = useState(overdueParam)
   const [filterOwner, setFilterOwner] = useState(ownerParam)
   const [filterMaker, setFilterMaker] = useState(makerParam)
-  const [filterPreparerMismatch, setFilterPreparerMismatch] = useState(searchParams.get('preparerMismatch') === 'true')
   const [caseMakers, setCaseMakers] = useState([])
   const isAdmin = user?.role === 'admin'
   const [dateFrom, setDateFrom] = useState(dateFromParam)
@@ -208,22 +203,16 @@ export default function CaseList() {
       const nextSearch = overrides.search ?? search
       const nextType = overrides.filterType ?? filterType
       const nextQueue = overrides.filterQueue ?? filterQueue
-      const nextBlocked = overrides.filterBlocked ?? filterBlocked
-      const nextOverdue = overrides.filterOverdue ?? filterOverdue
       const nextOwner = overrides.filterOwner ?? filterOwner
       const nextMaker = overrides.filterMaker ?? filterMaker
-      const nextPreparerMismatch = overrides.filterPreparerMismatch ?? filterPreparerMismatch
       const nextDateFrom = overrides.dateFrom ?? dateFrom
       const nextDateTo = overrides.dateTo ?? dateTo
       const params = new URLSearchParams({ page: String(targetPage), limit: String(LIMIT), sort: sortOrder })
       if (nextSearch) params.append('search', nextSearch)
       if (nextType) params.append('type', nextType)
       if (nextQueue) params.append('queue', nextQueue)
-      if (nextBlocked) params.append('blocked', 'true')
-      if (nextOverdue) params.append('overdue', 'true')
       if (nextOwner) params.append('owner', nextOwner)
       if (nextMaker) params.append('maker', nextMaker)
-      if (nextPreparerMismatch) params.append('preparerMismatch', 'true')
       if (nextDateFrom) params.append('dateFrom', nextDateFrom)
       if (nextDateTo) params.append('dateTo', nextDateTo)
       const res = await api.get(`/cases?${params}`)
@@ -246,11 +235,8 @@ export default function CaseList() {
         if (debouncedSearch) params.append('search', debouncedSearch)
         if (filterType) params.append('type', filterType)
         if (filterQueue) params.append('queue', filterQueue)
-        if (filterBlocked) params.append('blocked', 'true')
-        if (filterOverdue) params.append('overdue', 'true')
         if (filterOwner) params.append('owner', filterOwner)
         if (filterMaker) params.append('maker', filterMaker)
-        if (filterPreparerMismatch) params.append('preparerMismatch', 'true')
         if (dateFrom) params.append('dateFrom', dateFrom)
         if (dateTo) params.append('dateTo', dateTo)
         const res = await api.get(`/cases?${params}`)
@@ -268,7 +254,7 @@ export default function CaseList() {
       }
     })()
     return () => { active = false }
-  }, [page, LIMIT, sortOrder, filterType, filterQueue, filterBlocked, filterOverdue, filterOwner, filterMaker, filterPreparerMismatch, dateFrom, dateTo, debouncedSearch])
+  }, [page, LIMIT, sortOrder, filterType, filterQueue, filterOwner, filterMaker, dateFrom, dateTo, debouncedSearch])
 
   useEffect(() => {
     if (!isAdmin) return
@@ -413,24 +399,10 @@ export default function CaseList() {
           </select>
           </div>
           <div className="flex flex-wrap items-center gap-3 pt-1 border-t border-slate-100 mt-1">
-            <label className="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-              <input type="checkbox" checked={filterBlocked} onChange={(e) => { setLoading(true); setFilterBlocked(e.target.checked); setPage(1) }} className="accent-emerald-600" />
-              Blocked only
-            </label>
-            <label className="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-              <input type="checkbox" checked={filterOverdue} onChange={(e) => { setLoading(true); setFilterOverdue(e.target.checked); setPage(1) }} className="accent-emerald-600" />
-              Overdue only
-            </label>
             <select value={filterOwner} onChange={(e) => { setLoading(true); setFilterOwner(e.target.value); setPage(1) }} className={`${FILTER_CONTROL} w-auto`} id="filter-owner">
               <option value="">All Owners</option>
               <option value="me">My Work</option>
             </select>
-            {isAdmin && (
-              <label className="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer" title="Cases whose printed prepared-by name differs from the case maker account (whose signature prints)">
-                <input type="checkbox" checked={filterPreparerMismatch} onChange={(e) => { setLoading(true); setFilterPreparerMismatch(e.target.checked); setPage(1) }} className="accent-emerald-600" />
-                Name mismatch only
-              </label>
-            )}
             {isAdmin && (
               <select
                 value={filterMaker}
