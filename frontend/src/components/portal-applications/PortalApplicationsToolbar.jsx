@@ -35,7 +35,6 @@ export default function PortalApplicationsToolbar({
       <div className="border-b border-slate-200 pb-4">
         <p className="portal-kicker">Citizen Portal</p>
         <h1 className="portal-page-title">Portal Applications</h1>
-        <p className="portal-page-subtitle">Online submissions from the citizen portal awaiting intake.</p>
       </div>
 
       <div className="overflow-x-auto rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">

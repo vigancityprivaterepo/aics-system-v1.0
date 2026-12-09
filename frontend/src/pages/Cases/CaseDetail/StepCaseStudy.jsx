@@ -446,7 +446,6 @@ export default function StepCaseStudy({ caseData, onUpdate, readOnly = false, on
         <FileTextIcon className="mt-0.5 h-5 w-5 text-brand-primary" />
         <div>
           <h2 className="text-base font-semibold text-slate-900">Case Encoding</h2>
-          <p className="mt-1 text-sm text-slate-500">Fill out the case study details in order. Each section maps to the generated report.</p>
         </div>
       </div>
 

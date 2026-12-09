@@ -73,7 +73,6 @@ export default function ModuleAccessTab({ fmt, setFmt, mergeSettings, users, set
     <div className="card">
       <div className="mb-4 border-b border-slate-100 pb-3">
         <h2 className="text-base font-semibold text-slate-900">Module Access by Office</h2>
-        <p className="text-sm text-slate-500">Control which modules employees can open based on their assigned office or department.</p>
       </div>
       <p className="text-xs text-slate-400">Admin accounts always keep full access. City Health Office also covers CHO-role accounts.</p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white">

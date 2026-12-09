@@ -136,7 +136,6 @@ export default function DocumentVerifierPage() {
       <div className="border-b border-slate-200 pb-4">
         <p className="portal-kicker">Document Security</p>
         <h1 className="portal-page-title">QR Verifier</h1>
-        <p className="portal-page-subtitle">Verify guarantee letters and released documents by QR code.</p>
       </div>
 
       <section className="grid gap-5 xl:grid-cols-[1.15fr,1fr]">

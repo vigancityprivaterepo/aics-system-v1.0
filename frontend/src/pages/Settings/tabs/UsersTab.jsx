@@ -174,7 +174,6 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-base font-semibold text-slate-900">User Access Control</h2>
-          <p className="text-sm text-slate-500">Manage staff accounts and system access.</p>
         </div>
         <button onClick={openCreate} className="portal-button-primary">
           + Add User

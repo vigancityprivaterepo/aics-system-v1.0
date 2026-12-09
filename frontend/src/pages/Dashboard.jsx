@@ -303,7 +303,6 @@ export default function Dashboard() {
       <div data-launch-fade className="mb-5 border-b border-slate-200 pb-4">
         <p className="portal-kicker">Case Management</p>
         <h1 className="portal-page-title">Case Overview</h1>
-        <p className="portal-page-subtitle">Overview of assistance cases and client activity</p>
       </div>
 
       {/* Hero + stat tiles (V.1.2 design) */}

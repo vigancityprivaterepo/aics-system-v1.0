@@ -50,7 +50,6 @@ export default function NarrativeOptionsSettings() {
       <div className="card">
         <div className="mb-4 border-b border-slate-100 pb-3">
           <h2 className="text-base font-semibold text-slate-900">Presenting Problem &amp; Findings Options</h2>
-          <p className="text-sm text-slate-500">Maintain reusable text choices shown to case makers for each assistance type.</p>
         </div>
         <div className="mb-4 flex flex-wrap gap-2">
           {TYPES.map(([value, label]) => <button key={value} type="button" onClick={() => { setFilter(value); setEditingId(null); setForm({ ...EMPTY, assistanceType: value }) }} className={filter === value ? 'portal-button-primary text-xs' : 'portal-button-secondary text-xs'}>{label}</button>)}

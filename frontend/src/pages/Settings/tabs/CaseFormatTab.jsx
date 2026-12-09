@@ -73,7 +73,7 @@ export default function CaseFormatTab({ fmt, setFmt, mergeSettings, users }) {
     <div className="card">
       <div className="mb-4 border-b border-slate-100 pb-3">
         <h2 className="text-base font-semibold text-slate-900">Case Number Format</h2>
-        <p className="text-sm text-slate-500">Configure the ID and case number codes generated for new records. Changes apply to new records only.</p>
+        <p className="text-sm text-slate-500">Changes apply to new records only.</p>
       </div>
       <div className="space-y-5">
         {/* Global format settings */}

@@ -143,7 +143,6 @@ export default function SettingsPage() {
       <div className="mb-5 border-b border-slate-200 pb-4">
         <p className="portal-kicker">Administration</p>
         <h1 className="portal-page-title">Settings</h1>
-        <p className="portal-page-subtitle">Manage users, system configuration, and activity logs.</p>
       </div>
 
       {/* Section picker — card grid (V.1.2 design) */}

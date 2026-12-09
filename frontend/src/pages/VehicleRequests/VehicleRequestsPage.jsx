@@ -159,7 +159,7 @@ export default function VehicleRequestsPage() {
 
 
   return <div className="space-y-5">
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="portal-kicker">Transport Services</p><h1 className="portal-page-title">{isCho ? 'CHO Vehicle Requests' : 'Vehicle Request Approvals'}</h1><p className="portal-page-subtitle">{isCho ? 'Create ambulance requests, and view or download all of them.' : 'Review and approve requests submitted by the City Health Office.'}</p></div>{isCho && <button className="portal-button-primary" onClick={() => setEditing(null)}><Plus className="h-4 w-4" /> New Request</button>}</div>
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="portal-kicker">Transport Services</p><h1 className="portal-page-title">{isCho ? 'CHO Vehicle Requests' : 'Vehicle Request Approvals'}</h1></div>{isCho && <button className="portal-button-primary" onClick={() => setEditing(null)}><Plus className="h-4 w-4" /> New Request</button>}</div>
 
     {pendingCount > 0 && canManage && (
       <div className="flex items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900 shadow-sm">

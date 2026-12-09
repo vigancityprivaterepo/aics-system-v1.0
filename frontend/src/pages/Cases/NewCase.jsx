@@ -165,10 +165,6 @@ export default function NewCase() {
           {step === 'type' && 'Select Assistance Type'}
           {step === 'client' && `${assistanceType ? TYPE_LABEL[assistanceType] + ' Assistance' : 'New Case'} — Select Client`}
         </h1>
-        <p className="portal-page-subtitle">
-          {step === 'type' && 'Choose the type of assistance for this case'}
-          {step === 'client' && 'Select a client and proceed directly to case study encoding'}
-        </p>
       </div>
 
       {/* Stepper pills (V.1.2 design) */}

@@ -834,9 +834,6 @@ export default function ReportsPage() {
         <div>
           <p className="portal-kicker">AICS</p>
           <h1 className="portal-page-title">Reports</h1>
-          <p className="portal-page-subtitle max-w-3xl">
-            Generate executive, operational, geographic, and guarantee-letter reports with drill-down access to real case records.
-          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={handleExportSummaryDocx} className="portal-button-secondary flex items-center gap-2">

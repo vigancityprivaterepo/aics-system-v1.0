@@ -79,7 +79,6 @@ export default function ApplicantAccountsPage() {
         <div>
           <p className="portal-kicker">Administration</p>
           <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">Applicant Accounts</h1>
-          <p className="portal-page-subtitle">Review and manage applicant portal accounts.</p>
         </div>
       </div>
 

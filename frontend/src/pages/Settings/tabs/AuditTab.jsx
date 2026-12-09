@@ -62,7 +62,6 @@ export default function AuditTab() {
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-base font-semibold text-slate-900">Audit Trail</h2>
-            <p className="text-sm text-slate-500">Employee document and approval actions.</p>
           </div>
           <form onSubmit={applyAuditSearch} className="flex w-full gap-2 md:w-auto">
             <input

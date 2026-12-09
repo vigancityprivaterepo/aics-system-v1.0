@@ -53,7 +53,7 @@ export default function ClientList() {
       <div className="mb-5 border-b border-slate-200 pb-4">
         <p className="portal-kicker">Registry</p>
         <h1 className="portal-page-title">Client Profile</h1>
-        <p className="portal-page-subtitle">Registered beneficiaries and household records — {total} client{total !== 1 ? 's' : ''}.</p>
+        <p className="portal-page-subtitle">{total} client{total !== 1 ? 's' : ''}</p>
       </div>
 
       <div className="card mb-5 flex flex-wrap items-center gap-2.5 p-3.5">
