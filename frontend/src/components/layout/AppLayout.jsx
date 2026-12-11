@@ -30,10 +30,48 @@ const CASE_CHILDREN = [
   { label: 'Plain AICS', type: 'plain',   Icon: FileTextIcon,  available: true  },
 ]
 
-// ── Top-bar module tab styling (from the V.1.2 design) ────────────────────────
-const TAB_BASE = 'inline-flex shrink-0 items-center gap-[6px] rounded-[8px] px-[9px] py-[7px] text-[12.5px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
-const TAB_ACTIVE = 'bg-[#ecfdf5] text-[#065f46] font-semibold'
-const TAB_IDLE = 'text-slate-600 font-medium hover:bg-slate-100 hover:text-[#0f2d52]'
+// ── Top-bar module tab styling: AdminLTE dark bar, as in VUCRMS ───────────────
+// The module row is AdminLTE's dark sidebar colour; each tab leads with its
+// icon on a small coloured tile (NavTile) and the open module is emerald.
+const TAB_BASE = 'inline-flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-[14px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+const TAB_ACTIVE = 'nav-on bg-[#047857] text-white font-semibold shadow-sm'
+const TAB_IDLE = 'text-[#343a40] font-medium hover:bg-[#ecfdf5] hover:text-[#047857]'
+
+// Each icon keeps its own colour, picked from its label so it never changes
+// with the menu's order. None is green: green marks the open module.
+const TILE_COLORS = ['#0284c7', '#7c3aed', '#d97706', '#e11d48', '#ea580c', '#0891b2', '#4f46e5', '#db2777']
+// One colour per main tab so neighbours never match; other labels fall back to the hash.
+const TAB_TILE = {
+  Dashboard: '#047857',
+  'My Queue': '#0284c7',
+  Cases: '#e11d48',
+  'Vehicle Requests': '#ea580c',
+  'Client Profile': '#7c3aed',
+  'Portal Applications': '#db2777',
+  'QR Verifier': '#0891b2',
+  Database: '#4f46e5',
+  Reports: '#d97706',
+  Settings: '#475569',
+}
+function tileColor(label) {
+  if (TAB_TILE[label]) return TAB_TILE[label]
+  let h = 0
+  for (const c of String(label)) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return TILE_COLORS[h % TILE_COLORS.length]
+}
+
+function NavTile({ Icon, label, mobile }) {
+  if (!Icon) return null
+  return (
+    <span
+      className={`nav-tile inline-flex ${mobile ? 'h-8 w-8' : 'h-7 w-7'} shrink-0 items-center justify-center rounded-md`}
+      style={{ '--tile': tileColor(label) }}
+      aria-hidden="true"
+    >
+      <Icon className={mobile ? 'h-[17px] w-[17px]' : 'h-[15px] w-[15px]'} />
+    </span>
+  )
+}
 
 // Below lg the tabs live in the hamburger panel as a vertical list.
 const MOBILE_BASE = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
@@ -60,7 +98,7 @@ function ModuleTab({ to, Icon, label, badge = 0, badgeTone = 'rose', end = false
       onClick={(event) => launchFromNav(event, navigate, to)}
       className={({ isActive }) => `${mobile ? MOBILE_BASE : TAB_BASE} ${isActive ? TAB_ACTIVE : TAB_IDLE}`}
     >
-      {Icon && <Icon className={`${mobile ? 'h-[18px] w-[18px]' : 'h-[15px] w-[15px]'} shrink-0`} />}
+      <NavTile Icon={Icon} label={label} mobile={mobile} />
       {label}
       {mobile ? <span className="ml-auto"><TabBadge count={badge} tone={badgeTone} /></span> : <TabBadge count={badge} tone={badgeTone} />}
     </NavLink>
@@ -116,7 +154,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
           aria-expanded={expanded}
           className={`${MOBILE_BASE} ${active ? TAB_ACTIVE : TAB_IDLE}`}
         >
-          {Icon && <Icon className="h-[18px] w-[18px] shrink-0" />}
+          <NavTile Icon={Icon} label={label} mobile />
           {label}
           <span className="ml-auto flex items-center gap-2">
             <TabBadge count={badge} tone={badgeTone} pulse={badgePulse} />
@@ -124,7 +162,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
           </span>
         </button>
         {expanded && (
-          <div className="ml-[22px] mt-0.5 space-y-0.5 border-l border-slate-200 pl-3">
+          <div className="ml-[26px] mt-0.5 space-y-0.5 border-l border-slate-200 pl-3">
             {items.map((item) => (
               <Link
                 key={item.to}
@@ -152,7 +190,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
         aria-expanded={open}
         className={`${TAB_BASE} ${active ? TAB_ACTIVE : TAB_IDLE}`}
       >
-        {Icon && <Icon className="h-[15px] w-[15px] shrink-0" />}
+        <NavTile Icon={Icon} label={label} />
         {label}
         <TabBadge count={badge} tone={badgeTone} pulse={badgePulse} />
         <ChevronDownIcon className={`h-3 w-3 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -368,7 +406,7 @@ function UserMenu({ user, roleLabel, initials, onProfile, onLogout }) {
             }}
           />
         ) : null}
-        <span className={`${user?.photoUrl ? 'hidden' : ''} inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#0f2d52] text-[12.5px] font-bold tracking-[0.02em] text-white`}>
+        <span className={`${user?.photoUrl ? 'hidden' : ''} inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#047857] text-[12.5px] font-bold tracking-[0.02em] text-white`}>
           {initials}
         </span>
         <span className="hidden flex-col items-start leading-tight sm:flex">
@@ -644,7 +682,8 @@ export default function AppLayout() {
   return (
     // No overflow-x-hidden on this wrapper: an overflow clip here would become the
     // header's scroll container and break position:sticky. <main> guards width instead.
-    <div className="min-h-screen min-w-0 bg-[#e5e8ec] pb-10">
+    // The page background (City Hall photo behind a pale wash) is on <body>, index.css.
+    <div className="min-h-screen min-w-0 pb-10">
 
       {/* ── Sticky top bar ── */}
       {/* Two stacked rows, like Tabler's reference header: brand + utility
@@ -653,7 +692,7 @@ export default function AppLayout() {
           same mx-auto max-w-[1560px] column as <main> below, so the brand
           mark and nav line up with the page content instead of hugging the
           viewport edges while the body content is centered. */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
         {/* Row 1: brand + utility cluster */}
         <div className="mx-auto flex h-16 w-full max-w-[1560px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-1.5">
@@ -670,8 +709,8 @@ export default function AppLayout() {
           <Link to="/" className="flex min-w-0 items-center gap-2.5 py-1.5">
             <img src={logo} alt="City of Vigan seal" className="h-9 w-9 shrink-0 object-contain" />
             <span className="flex flex-col leading-tight">
-              <span className="whitespace-nowrap font-display text-[15px] font-black tracking-[-0.01em] text-[#065f46]">Vigan AICS</span>
-              <span className="hidden whitespace-nowrap text-[10.5px] font-medium text-gray-500 min-[400px]:inline">Case Management System</span>
+              <span className="whitespace-nowrap font-display text-[19px] font-light text-[#343a40]">Vigan <b className="font-semibold text-[#047857]">AICS</b></span>
+              <span className="hidden whitespace-nowrap text-[12px] text-gray-500 min-[400px]:inline">Case Management System</span>
             </span>
           </Link>
           </div>
@@ -681,8 +720,8 @@ export default function AppLayout() {
               <button
                 type="button"
                 onClick={() => navigate('/cases/new')}
-                className="inline-flex h-[38px] items-center gap-[7px] rounded-[10px] border border-[#10b981] bg-[#10b981] px-3.5
-                  text-[13px] font-semibold text-white transition-colors hover:border-[#059669] hover:bg-[#059669]
+                className="inline-flex h-[38px] items-center gap-[7px] rounded-md border border-[#047857] bg-[#047857] px-3.5
+                  text-[14px] font-semibold text-white transition-all hover:border-[#065f46] hover:bg-[#065f46] hover:shadow-md
                   outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -715,12 +754,14 @@ export default function AppLayout() {
             only has two tabs, so justify-between would shove them to
             opposite corners of the row — keep those two clumped together
             on the left instead. */}
-        <nav
-          aria-label="Primary modules"
-          className={`mx-auto hidden w-full max-w-[1560px] flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 border-t border-slate-100 px-4 py-1.5 sm:px-6 lg:flex`}
-        >
-          <ModuleNav {...moduleNavProps} />
-        </nav>
+        <div className="hidden border-t border-[#dee2e6] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)] lg:block">
+          <nav
+            aria-label="Primary modules"
+            className={`mx-auto flex w-full max-w-[1560px] flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 px-4 py-1.5 sm:px-6`}
+          >
+            <ModuleNav {...moduleNavProps} />
+          </nav>
+        </div>
 
         {/* Below lg: the same modules as a vertical list under the top bar. */}
         {mobileNavOpen && (
@@ -729,7 +770,7 @@ export default function AppLayout() {
             <nav
               id="mobile-module-nav"
               aria-label="Primary modules"
-              className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] space-y-0.5 overflow-y-auto border-b border-slate-200 bg-white px-3 py-2 shadow-lg lg:hidden"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] space-y-0.5 overflow-y-auto border-b border-[#dee2e6] border-t bg-white px-3 py-2 shadow-lg lg:hidden"
             >
               <MobileNavContext.Provider value={true}>
                 <ModuleNav {...moduleNavProps} />

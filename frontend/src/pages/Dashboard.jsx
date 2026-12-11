@@ -180,13 +180,13 @@ const PERIOD_KICKER = {
 }
 
 const QUEUE_META = {
-  needs_intake: { label: 'Needs Intake', query: 'queue=needs_intake', color: 'text-slate-700 bg-slate-50' },
-  needs_encoding: { label: 'Needs Encoding', query: 'queue=needs_encoding', color: 'text-blue-700 bg-blue-50' },
-  ready_for_review: { label: 'Ready for Review', query: 'queue=ready_for_review', color: 'text-[#0f2d52] bg-slate-100' },
-  waiting_for_recommender: { label: 'Waiting for Recommender', query: 'queue=waiting_for_recommender', color: 'text-indigo-700 bg-indigo-50' },
-  waiting_for_approver: { label: 'Waiting for Approver', query: 'queue=waiting_for_approver', color: 'text-violet-700 bg-violet-50' },
-  approved_preparing: { label: 'Approved - Preparing', query: 'queue=approved_preparing', color: 'text-teal-700 bg-teal-50' },
-  ready_for_release: { label: 'Ready for Release', query: 'queue=ready_for_release', color: 'text-emerald-700 bg-emerald-50' },
+  needs_intake: { label: 'Needs Intake', query: 'queue=needs_intake', fill: '#64748b', color: 'text-slate-700 bg-slate-50' },
+  needs_encoding: { label: 'Needs Encoding', query: 'queue=needs_encoding', fill: '#2563eb', color: 'text-blue-700 bg-blue-50' },
+  ready_for_review: { label: 'Ready for Review', query: 'queue=ready_for_review', fill: '#0e7490', color: 'text-[#0f2d52] bg-slate-100' },
+  waiting_for_recommender: { label: 'Waiting for Recommender', query: 'queue=waiting_for_recommender', fill: '#4f46e5', color: 'text-indigo-700 bg-indigo-50' },
+  waiting_for_approver: { label: 'Waiting for Approver', query: 'queue=waiting_for_approver', fill: '#7c3aed', color: 'text-violet-700 bg-violet-50' },
+  approved_preparing: { label: 'Approved - Preparing', query: 'queue=approved_preparing', fill: '#0f766e', color: 'text-teal-700 bg-teal-50' },
+  ready_for_release: { label: 'Ready for Release', query: 'queue=ready_for_release', fill: '#047857', color: 'text-emerald-700 bg-emerald-50' },
 }
 
 export default function Dashboard() {
@@ -246,20 +246,20 @@ export default function Dashboard() {
     count: Number(stats?.workflowQueues?.[key] ?? 0),
   }))
 
-  // Hero stat tiles (V.1.2 design): 42px tinted circular icon, serif navy number.
+  // Hero stat tiles: AdminLTE small boxes (solid colour, big number, faded icon).
   const heroTiles = [
-    { label: "Today's Cases", value: stats?.todayCases ?? '—', Icon: FolderIcon, tint: 'bg-[#ecfdf5] text-[#059669]' },
-    { label: 'This Week', value: stats?.weekCases ?? '—', Icon: ClockIcon, tint: 'bg-[#eff6ff] text-[#1d4ed8]' },
-    { label: 'This Month', value: stats?.monthCases ?? '—', Icon: FolderIcon, tint: 'bg-[#f0fdfa] text-[#0d9488]' },
-    { label: 'Pending Review', value: pendingReviewCount, Icon: ClockIcon, tint: 'bg-[#fef2f2] text-[#dc2626]', alert: pendingReviewCount > 0 },
-    { label: 'Beneficiaries', value: stats?.totalCases ?? '—', Icon: UsersIcon, tint: 'bg-[#f5f3ff] text-[#7c3aed]' },
-    { label: 'Released', value: stats?.byStatus?.released ?? '—', Icon: FileTextIcon, tint: 'bg-[#ecfdf5] text-[#047857]' },
+    { label: "Today's Cases", value: stats?.todayCases ?? '—', Icon: FolderIcon, fill: '#0e7490' },
+    { label: 'This Week', value: stats?.weekCases ?? '—', Icon: ClockIcon, fill: '#1d4ed8' },
+    { label: 'This Month', value: stats?.monthCases ?? '—', Icon: FolderIcon, fill: '#0f766e' },
+    { label: 'Pending Review', value: pendingReviewCount, Icon: ClockIcon, fill: '#ffc107', dark: true, alert: pendingReviewCount > 0 },
+    { label: 'Beneficiaries', value: stats?.totalCases ?? '—', Icon: UsersIcon, fill: '#6d28d9' },
+    { label: 'Released', value: stats?.byStatus?.released ?? '—', Icon: FileTextIcon, fill: '#047857' },
     ...(user?.role === 'admin'
       ? [{
           label: 'Cancelled',
           value: stats?.byStatus?.cancelled ?? '—',
           Icon: FileTextIcon,
-          tint: 'bg-[#fef2f2] text-[#dc2626]',
+          fill: '#b91c1c',
           to: '/cases?queue=cancelled',
         }]
       : []),
@@ -268,21 +268,21 @@ export default function Dashboard() {
   const typeTiles = [
     ...PRIMARY_TYPE_CARDS.map((type) => {
       const meta = getTypeMeta(type)
-      const tintMap = {
-        medicine: 'bg-[#ecfdf5] text-[#059669]',
-        medical: 'bg-[#eff6ff] text-[#1d4ed8]',
-        hospital: 'bg-[#f5f3ff] text-[#7c3aed]',
-        burial: 'bg-slate-100 text-slate-600',
-        plain: 'bg-[#f0fdfa] text-[#0d9488]',
+      const fillMap = {
+        medicine: '#047857',
+        medical: '#1d4ed8',
+        hospital: '#6d28d9',
+        burial: '#475569',
+        plain: '#0f766e',
       }
       return {
         label: `${meta.label} Cases`,
         value: typeCounts[type] ?? '—',
         Icon: meta.Icon,
-        tint: tintMap[type] || 'bg-slate-100 text-slate-600',
+        fill: fillMap[type] || '#64748b',
       }
     }),
-    { label: 'Pending Intake', value: stats?.pendingRequirements ?? '—', Icon: FolderIcon, tint: 'bg-slate-100 text-slate-600' },
+    { label: 'Pending Intake', value: stats?.pendingRequirements ?? '—', Icon: FolderIcon, fill: '#64748b' },
   ]
 
   if (loading) {
@@ -308,7 +308,7 @@ export default function Dashboard() {
       {/* Hero + stat tiles (V.1.2 design) */}
       <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(280px,1fr)_2fr]">
         {/* Greeting hero panel */}
-        <div data-launch-fade className="relative flex min-h-[210px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#059669] p-[26px] shadow-[0_10px_28px_rgba(15,45,82,0.18)]">
+        <div data-launch-fade className="relative flex min-h-[210px] min-w-0 flex-col justify-between overflow-hidden rounded-md bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#059669] p-[26px] shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
           <div className="absolute -right-10 -top-10 h-[180px] w-[180px] rounded-full bg-emerald-400/[0.18]" aria-hidden="true" />
           <div className="absolute -bottom-[60px] right-[30px] h-[140px] w-[140px] rounded-full bg-white/[0.06]" aria-hidden="true" />
           <div className="relative">
@@ -330,7 +330,7 @@ export default function Dashboard() {
           <div className="relative mt-[18px]">
             <Link
               to="/my-queue"
-              className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#10b981] px-[18px] text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)] transition-colors hover:bg-[#34d399]"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#10b981] px-[18px] text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)] transition-colors hover:bg-[#34d399]"
             >
               Review pending queue
               <ArrowRightIcon className="h-[15px] w-[15px]" />
@@ -346,19 +346,22 @@ export default function Dashboard() {
               <Tag
                 key={s.label}
                 {...(s.to ? { to: s.to, 'data-launch-card': `tile:${s.label}`, onClick: (event) => launchModule(event, navigate, s.to) } : {})}
-                className={`flex flex-col gap-2.5 rounded-[14px] border border-slate-300/80 bg-white p-4 shadow-[0_1px_3px_rgba(15,45,82,0.06)] ${s.to ? 'transition-colors hover:border-emerald-300 hover:shadow-md' : ''}`}
+                className={`small-box ${s.dark ? 'text-[#1f2d3d]' : 'text-white'} ${s.to ? 'small-box-link' : ''}`}
+                style={{ backgroundColor: s.fill }}
               >
-                <span className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full ${s.tint}`}>
-                  <s.Icon className="h-[19px] w-[19px]" />
-                </span>
-                <div>
-                  <p className="flex items-center gap-1.5 font-display text-[25px] font-bold leading-tight text-[#0f2d52]">
+                <div className="small-box-inner">
+                  <p className="small-box-value">
                     {typeof s.value === 'number' ? s.value.toLocaleString() : s.value}
-                    {s.alert ? <span className="inline-flex h-2 w-2 shrink-0 animate-ping rounded-full bg-red-500" /> : null}
+                    {s.alert ? <span className="inline-flex h-2 w-2 shrink-0 animate-ping rounded-full bg-red-600" /> : null}
                   </p>
-                  <p className="mt-[3px] text-xs text-gray-500">{s.label}</p>
-                  {s.to ? <p className="mt-0.5 text-[10px] text-emerald-700">Tap to open filtered list</p> : null}
+                  <p className="small-box-label">{s.label}</p>
                 </div>
+                <s.Icon className="small-box-icon" />
+                {s.to ? (
+                  <span className="small-box-footer">
+                    Open filtered list <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </span>
+                ) : null}
               </Tag>
             )
           })}
@@ -368,15 +371,15 @@ export default function Dashboard() {
       {/* Cases by assistance type */}
       <div data-launch-fade className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
         {typeTiles.map((s) => (
-          <div key={s.label} className="flex min-w-0 items-center gap-3 rounded-[14px] border border-slate-300/80 bg-white p-3.5 shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
-            <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${s.tint}`}>
-              <s.Icon className="h-4 w-4" />
+          <div key={s.label} className="info-box">
+            <span className="info-box-icon" style={{ backgroundColor: s.fill }}>
+              <s.Icon className="h-6 w-6" />
             </span>
-            <div className="min-w-0">
-              <p className="font-display text-lg font-bold leading-tight text-[#0f2d52]">
+            <div className="info-box-content">
+              <p className="info-box-text">{s.label}</p>
+              <p className="info-box-number">
                 {typeof s.value === 'number' ? s.value.toLocaleString() : s.value}
               </p>
-              <p className="truncate text-[11px] text-gray-500">{s.label}</p>
             </div>
           </div>
         ))}
@@ -390,24 +393,24 @@ export default function Dashboard() {
             to={`/cases?${queue.query}`}
             data-launch-card={`queue:${queue.key}`}
             onClick={(event) => launchModule(event, navigate, `/cases?${queue.query}`)}
-            className="queue-card group"
+            className="info-box info-box-link group"
           >
-            <div>
+            <span className="info-box-icon w-16" style={{ backgroundColor: queue.fill }}>
+              <span className="text-2xl font-bold leading-none">{queue.count}</span>
+              <span className="mt-1 text-[9px] font-semibold uppercase tracking-wide opacity-80">cases</span>
+            </span>
+            <div className="info-box-content">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Operational Queue</p>
-              <p className="mt-1 text-sm font-semibold text-slate-800 group-hover:text-emerald-800 transition-colors">{queue.label}</p>
+              <p className="mt-0.5 text-sm font-semibold text-[#212529] transition-colors group-hover:text-[#047857]">{queue.label}</p>
               <p className="mt-0.5 text-[11px] text-slate-400">Tap to open filtered list</p>
-            </div>
-            <div className={`rounded-xl px-3 py-2 text-right min-w-[4rem] ${queue.color}`}>
-              <p className="text-2xl font-display font-bold leading-none">{queue.count}</p>
-              <p className="text-[9px] font-semibold uppercase tracking-wide mt-0.5 opacity-70">cases</p>
             </div>
           </Link>
         ))}
       </div>
 
       <div data-launch-fade className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="card lg:col-span-2">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="card card-outline lg:col-span-2">
+          <div className="card-header flex items-start justify-between gap-3">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-800">Cases by Type</h3>
               <p className="text-xs text-slate-400 mt-0.5">{PERIOD_KICKER[trendPeriod]}</p>
@@ -485,8 +488,8 @@ export default function Dashboard() {
         </div>
 
         {/* Barangays — ranked bar list, all barangays with at least one case */}
-        <div className="card flex flex-col">
-          <div className="mb-4">
+        <div className="card card-outline flex flex-col">
+          <div className="card-header">
             <h3 className="font-display text-base font-bold text-slate-800">Barangays</h3>
             <p className="text-xs text-slate-400 mt-0.5">All-time cases, every barangay served</p>
           </div>
@@ -530,8 +533,8 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Cases */}
-      <div data-launch-fade className="card">
-        <div className="mb-5 flex items-center justify-between">
+      <div data-launch-fade className="card card-outline">
+        <div className="card-header flex items-center justify-between">
           <div>
             <h3 className="font-display text-base font-bold text-slate-800">Recent Cases</h3>
             <p className="text-xs text-slate-400 mt-0.5">Last 6 cases across all types</p>

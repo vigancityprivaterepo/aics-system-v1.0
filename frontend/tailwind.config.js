@@ -8,19 +8,20 @@ export default {
         // off-white instead of pure #fff, cutting glare app-wide in one place.
         white: '#f9fafa',
         brand: {
-          primary: '#0f2d52',     // richer navy (was flat #0c2340)
+          primary: '#047857',     // AdminLTE emerald, as in VUCRMS (was navy #0f2d52)
           green: '#10b981',       // emerald — unchanged
           teal: '#059669',        // emerald dark — unchanged
           dark: '#064e3b',        // sidebar from-color — unchanged
           darker: '#065f46',      // sidebar to-color — unchanged
-          bg: '#f6f7f9',          // neutral off-white (was mintish #f0fdf4)
+          bg: '#f4f6f9',          // AdminLTE content background
           light: '#f0f4f8',       // neutral light (was mint #ecfdf5)
           muted: '#6b7280',       // consistent muted text token
         },
       },
       fontFamily: {
-        display: ['Merriweather', 'Georgia', 'serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        // One typeface, AdminLTE's Source Sans (self-hosted, public/fonts), as in VUCRMS.
+        display: ['"Source Sans 3"', '"Source Sans Pro"', 'system-ui', 'sans-serif'],
+        body: ['"Source Sans 3"', '"Source Sans Pro"', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },
       animation: {

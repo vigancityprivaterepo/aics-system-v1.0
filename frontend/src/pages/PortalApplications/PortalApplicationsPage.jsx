@@ -401,7 +401,7 @@ export default function PortalApplicationsPage() {
     if (activeNavKey === 'monitoring') {
       const monitorable = applications.filter(app => app.status !== 'draft')
       return (
-        <div className="overflow-hidden rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
+        <div className="overflow-hidden rounded-md bg-white shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
           <div className="border-b border-slate-100 px-6 py-4">
             <h3 className="font-display text-base font-bold text-[#0f2d52]">Application Monitoring</h3>
             <p className="text-xs text-slate-400 mt-0.5">Workflow tracker — current page</p>

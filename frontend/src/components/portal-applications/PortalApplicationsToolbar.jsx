@@ -37,7 +37,7 @@ export default function PortalApplicationsToolbar({
         <h1 className="portal-page-title">Portal Applications</h1>
       </div>
 
-      <div className="overflow-x-auto rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
+      <div className="overflow-x-auto rounded-md bg-white shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
         <div className="flex min-w-max items-center gap-0.5 px-3 py-2">
           {navItems.map((item) => {
             const Icon = navIcons[item.key] || LayoutDashboard
@@ -67,7 +67,7 @@ export default function PortalApplicationsToolbar({
         </div>
       </div>
 
-      <div className="rounded-[14px] border border-slate-300/80 bg-white p-4 shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
+      <div className="rounded-md bg-white p-4 shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-sm font-semibold text-[#0f2d52]">Find an application</p>
 
@@ -92,7 +92,7 @@ export default function PortalApplicationsToolbar({
         </div>
       </div>
 
-      <div className="rounded-[14px] border border-slate-300/80 bg-white p-4 shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
+      <div className="rounded-md bg-white p-4 shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-sm font-semibold text-[#0f2d52]">Bulk Actions</p>

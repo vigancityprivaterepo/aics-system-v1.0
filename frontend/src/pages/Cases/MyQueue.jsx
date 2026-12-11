@@ -144,7 +144,7 @@ export default function MyQueue() {
       ) : (
         <div className="flex flex-col gap-5">
           {groups.map((group) => (
-            <div key={group.key} className="overflow-hidden rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
+            <div key={group.key} className="overflow-hidden rounded-md bg-white shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
               <div className="flex items-center justify-between gap-2.5 border-b border-[#e8ecef] bg-[#f1f3f5] px-[18px] py-3.5">
                 <h2 className="font-display text-[14.5px] font-bold text-[#0f2d52]">{group.title}</h2>
                 <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-[11.5px] font-bold text-white ${group.pill}`}>
