@@ -339,7 +339,7 @@ export default function Dashboard() {
         </div>
 
         {/* Stat tiles */}
-        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
+        <div className="grid min-w-0 grid-cols-2 gap-4 md:grid-cols-4">
           {heroTiles.map((s) => {
             const Tag = s.to ? Link : 'div'
             return (

@@ -260,13 +260,10 @@
 
 /* === Top-bar module tabs: icon tiles (components/layout/AppLayout.jsx NavTile) === */
 .nav-tile {
-  background: var(--tile);
-  color: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-  transition: background-color 150ms ease, transform 150ms ease;
+  color: #047857;
+  transition: color 150ms ease;
 }
-a:hover > .nav-tile, button:hover > .nav-tile { transform: scale(1.08); }
-.nav-on > .nav-tile, .nav-on:hover > .nav-tile { background: #fff; color: #047857; }
+.nav-on > .nav-tile, .nav-on:hover > .nav-tile { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .nav-tile { transition: none; } }
 
 /* === Scrollbar === */

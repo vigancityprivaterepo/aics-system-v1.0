@@ -30,51 +30,26 @@ const CASE_CHILDREN = [
   { label: 'Plain AICS', type: 'plain',   Icon: FileTextIcon,  available: true  },
 ]
 
-// ── Top-bar module tab styling: AdminLTE dark bar, as in VUCRMS ───────────────
-// The module row is AdminLTE's dark sidebar colour; each tab leads with its
-// icon on a small coloured tile (NavTile) and the open module is emerald.
-const TAB_BASE = 'inline-flex shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-[14px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+// ── Top-bar module tab styling: white AdminLTE bar ─────────────────────────────
+// Each tab leads with a green icon (NavTile); the open module is solid emerald.
+const TAB_BASE = 'inline-flex shrink-0 items-center gap-2 rounded-md px-2.5 py-2 text-[16px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
 const TAB_ACTIVE = 'nav-on bg-[#047857] text-white font-semibold shadow-sm'
 const TAB_IDLE = 'text-[#343a40] font-medium hover:bg-[#ecfdf5] hover:text-[#047857]'
 
-// Each icon keeps its own colour, picked from its label so it never changes
-// with the menu's order. None is green: green marks the open module.
-const TILE_COLORS = ['#0284c7', '#7c3aed', '#d97706', '#e11d48', '#ea580c', '#0891b2', '#4f46e5', '#db2777']
-// One colour per main tab so neighbours never match; other labels fall back to the hash.
-const TAB_TILE = {
-  Dashboard: '#047857',
-  'My Queue': '#0284c7',
-  Cases: '#e11d48',
-  'Vehicle Requests': '#ea580c',
-  'Client Profile': '#7c3aed',
-  'Portal Applications': '#db2777',
-  'QR Verifier': '#0891b2',
-  Database: '#4f46e5',
-  Reports: '#d97706',
-  Settings: '#475569',
-}
-function tileColor(label) {
-  if (TAB_TILE[label]) return TAB_TILE[label]
-  let h = 0
-  for (const c of String(label)) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return TILE_COLORS[h % TILE_COLORS.length]
-}
-
-function NavTile({ Icon, label, mobile }) {
+function NavTile({ Icon, mobile }) {
   if (!Icon) return null
   return (
     <span
-      className={`nav-tile inline-flex ${mobile ? 'h-8 w-8' : 'h-7 w-7'} shrink-0 items-center justify-center rounded-md`}
-      style={{ '--tile': tileColor(label) }}
+      className="nav-tile inline-flex h-6 w-6 shrink-0 items-center justify-center"
       aria-hidden="true"
     >
-      <Icon className={mobile ? 'h-[17px] w-[17px]' : 'h-[15px] w-[15px]'} />
+      <Icon className={mobile ? 'h-5 w-5' : 'h-[19px] w-[19px]'} />
     </span>
   )
 }
 
 // Below lg the tabs live in the hamburger panel as a vertical list.
-const MOBILE_BASE = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+const MOBILE_BASE = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-base text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
 const MobileNavContext = createContext(false)
 
 function TabBadge({ count, tone = 'rose', pulse = false }) {
@@ -207,7 +182,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
               title={item.title}
               data-launch-tab
               onClick={(event) => launchFromNav(event, navigate, item.to)}
-              className={`flex items-center gap-2.5 px-4 py-2.5 text-[13px] font-medium transition-colors ${
+              className={`flex items-center gap-2.5 px-4 py-2.5 text-[15px] font-medium transition-colors ${
                 item.active ? 'bg-[#ecfdf5] text-[#065f46]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#0f2d52]'
               }`}
             >
@@ -688,13 +663,12 @@ export default function AppLayout() {
       {/* ── Sticky top bar ── */}
       {/* Two stacked rows, like Tabler's reference header: brand + utility
           cluster on their own row, module nav on a second row underneath.
-          The white bar itself is full-bleed, but its content sits in the
-          same mx-auto max-w-[1560px] column as <main> below, so the brand
-          mark and nav line up with the page content instead of hugging the
-          viewport edges while the body content is centered. */}
+          The bars and <main> all use the full screen width with the same
+          side padding, so the brand, nav and page content line up at any
+          browser zoom. */}
       <header className="sticky top-0 z-30 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
         {/* Row 1: brand + utility cluster */}
-        <div className="mx-auto flex h-16 w-full max-w-[1560px] items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-1.5">
           <button
             type="button"
@@ -757,7 +731,7 @@ export default function AppLayout() {
         <div className="hidden border-t border-[#dee2e6] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)] lg:block">
           <nav
             aria-label="Primary modules"
-            className={`mx-auto flex w-full max-w-[1560px] flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 px-4 py-1.5 sm:px-6`}
+            className={`flex w-full flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 px-4 py-1.5 sm:px-6`}
           >
             <ModuleNav {...moduleNavProps} />
           </nav>
@@ -783,7 +757,7 @@ export default function AppLayout() {
       <MyProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
 
       {/* ── Page content ── */}
-      <main className="mx-auto min-w-0 w-full max-w-[1560px] overflow-x-hidden px-4 py-5 sm:px-6">
+      <main className="min-w-0 w-full overflow-x-hidden px-4 py-5 sm:px-6">
         <div ref={pageRef} data-launch-page>
           <Outlet />
         </div>
