@@ -49,27 +49,27 @@ function CaseRow({ c }) {
       <div className="min-w-0 flex-[1_1_260px]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs font-semibold text-[#0f2d52]">{c.caseNumber || '—'}</span>
-          <span className={`inline-flex items-center rounded-md px-2.5 py-1 text-[13px] font-semibold tracking-[0.02em] text-white ${TYPE_CHIP[c.assistanceType] ?? 'bg-[#64748b]'}`}>
+          <span className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] text-white ${TYPE_CHIP[c.assistanceType] ?? 'bg-[#64748b]'}`}>
             {TYPE_LABEL[c.assistanceType] ?? c.assistanceType}
           </span>
           {c.overdue && (
-            <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#dc2626]">
+            <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#dc2626]">
               <AlertTriangleIcon className="h-3 w-3" /> Overdue
             </span>
           )}
         </div>
-        <p className="mt-1.5 truncate text-[15px] font-semibold text-slate-800">
+        <p className="mt-1.5 truncate text-[13.5px] font-semibold text-slate-800">
           {c.beneficiaryName || formatClientName(c.client)}
         </p>
         <p className="mt-0.5 text-xs text-gray-500">{c.nextAction}</p>
         {c.isBlocked && c.blockers?.length > 0 && (
-          <p className="mt-0.5 text-[13px] text-red-500">{c.blockers.length} blocker{c.blockers.length === 1 ? '' : 's'}: {c.blockers[0]}{c.blockers.length > 1 ? ` +${c.blockers.length - 1} more` : ''}</p>
+          <p className="mt-0.5 text-[11px] text-red-500">{c.blockers.length} blocker{c.blockers.length === 1 ? '' : 's'}: {c.blockers[0]}{c.blockers.length > 1 ? ` +${c.blockers.length - 1} more` : ''}</p>
         )}
       </div>
       <div className="shrink-0 text-right">
-        <p className="text-[15px] font-bold text-[#0f2d52]">{c.amount != null ? formatCurrency(c.amount) : '—'}</p>
+        <p className="text-[13.5px] font-bold text-[#0f2d52]">{c.amount != null ? formatCurrency(c.amount) : '—'}</p>
         {c.dueAt && (
-          <p className={`mt-[3px] inline-flex items-center gap-1 text-[13px] ${c.overdue ? 'text-[#dc2626]' : 'text-slate-500'}`}>
+          <p className={`mt-[3px] inline-flex items-center gap-1 text-[11px] ${c.overdue ? 'text-[#dc2626]' : 'text-slate-400'}`}>
             <ClockIcon className="h-3 w-3" />
             {c.overdue ? 'Was due' : 'Due'} {new Date(c.dueAt).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}
           </p>
@@ -139,15 +139,15 @@ export default function MyQueue() {
         <div className="card portal-empty">
           <CheckCircleIcon className="mx-auto h-12 w-12 text-emerald-300 mb-3" />
           <p className="font-medium text-slate-600">Nothing waiting on you right now.</p>
-          <p className="mt-1 text-sm text-slate-500">New cases will show up here as soon as they need your action.</p>
+          <p className="mt-1 text-sm text-slate-400">New cases will show up here as soon as they need your action.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-5">
           {groups.map((group) => (
-            <div key={group.key} className="overflow-hidden rounded-md bg-white shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
+            <div key={group.key} className="overflow-hidden rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
               <div className="flex items-center justify-between gap-2.5 border-b border-[#e8ecef] bg-[#f1f3f5] px-[18px] py-3.5">
                 <h2 className="font-display text-[14.5px] font-bold text-[#0f2d52]">{group.title}</h2>
-                <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-[13px] font-bold text-white ${group.pill}`}>
+                <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-[11.5px] font-bold text-white ${group.pill}`}>
                   {group.cases.length}
                 </span>
               </div>

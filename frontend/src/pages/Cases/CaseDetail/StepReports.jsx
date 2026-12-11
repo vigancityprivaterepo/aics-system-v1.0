@@ -115,7 +115,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Plain AICS Case Study PDF</p>
-                      <p className="text-xs text-slate-500">Ready-to-sign case study report (.pdf)</p>
+                      <p className="text-xs text-slate-400">Ready-to-sign case study report (.pdf)</p>
                     </div>
                   </button>
                   <button
@@ -127,7 +127,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Plain AICS Case Study</p>
-                      <p className="text-xs text-slate-500">Social case study report (.docx)</p>
+                      <p className="text-xs text-slate-400">Social case study report (.docx)</p>
                     </div>
                   </button>
                 </>
@@ -142,7 +142,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Eyeglass Case Study PDF</p>
-                      <p className="text-xs text-slate-500">Ready-to-sign case study report (.pdf)</p>
+                      <p className="text-xs text-slate-400">Ready-to-sign case study report (.pdf)</p>
                     </div>
                   </button>
                   <button
@@ -154,7 +154,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Eyeglass Case Study</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-400">
                         {eyeglassTemplateTypeLabel ? `Template: ${eyeglassTemplateTypeLabel} - ` : ''}
                         Social case study report (.docx)
                       </p>
@@ -169,7 +169,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Endorsement Letter</p>
-                      <p className="text-xs text-slate-500">Eyeglass endorsement (.docx)</p>
+                      <p className="text-xs text-slate-400">Eyeglass endorsement (.docx)</p>
                     </div>
                   </button>
                   <button
@@ -181,7 +181,7 @@ export default function StepReports({ caseData, onUpdate }) {
                     </div>
                     <div>
                       <p className="font-semibold text-slate-800">Acknowledgement</p>
-                      <p className="text-xs text-slate-500">Signed acknowledgement letter (.docx)</p>
+                      <p className="text-xs text-slate-400">Signed acknowledgement letter (.docx)</p>
                     </div>
                   </button>
                 </>
@@ -198,7 +198,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       <p className="font-semibold text-slate-800">
                         {isBurial ? 'Burial Case Study PDF' : isHospital ? 'Hospital Case Study PDF' : isMedical ? 'Medical Case Study PDF' : isMedicine ? 'Medicine Case Study PDF' : 'Case Study PDF'}
                       </p>
-                      <p className="text-xs text-slate-500">Ready-to-sign PDF case study report (.pdf)</p>
+                      <p className="text-xs text-slate-400">Ready-to-sign PDF case study report (.pdf)</p>
                     </div>
                   </button>
                   <button
@@ -212,7 +212,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       <p className="font-semibold text-slate-800">
                         {isBurial ? 'Burial Case Study' : isHospital ? 'Hospital Case Study' : isMedical ? 'Medical Case Study' : 'Medicine Case Study'}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-400">
                         {isHospital && templateTypeLabel ? `Template: ${templateTypeLabel} - ` : ''}
                         {isMedicine && medicineTemplateTypeLabel ? `Template: ${medicineTemplateTypeLabel} - ` : ''}
                         {isMedical && medicalTemplateTypeLabel ? `Template: ${medicalTemplateTypeLabel} - ` : ''}
@@ -230,7 +230,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       </div>
                       <div>
                         <p className="font-semibold text-slate-800">Guarantee Letter PDF</p>
-                        <p className="text-xs text-slate-500">Verifiable guarantee letter (.pdf)</p>
+                        <p className="text-xs text-slate-400">Verifiable guarantee letter (.pdf)</p>
                       </div>
                     </button>
                   )}
@@ -244,7 +244,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       </div>
                       <div>
                         <p className="font-semibold text-slate-800">Guarantee Letter DOCX</p>
-                        <p className="text-xs text-slate-500">Editable guarantee letter (.docx)</p>
+                        <p className="text-xs text-slate-400">Editable guarantee letter (.docx)</p>
                       </div>
                     </button>
                   )}
@@ -258,7 +258,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       </div>
                       <div>
                         <p className="font-semibold text-slate-800">Acknowledgement</p>
-                        <p className="text-xs text-slate-500">Signed acknowledgement letter (.docx)</p>
+                        <p className="text-xs text-slate-400">Signed acknowledgement letter (.docx)</p>
                       </div>
                     </button>
                   )}
@@ -272,7 +272,7 @@ export default function StepReports({ caseData, onUpdate }) {
                       </div>
                       <div>
                         <p className="font-semibold text-slate-800">CHO Certification</p>
-                        <p className="text-xs text-slate-500">Certify unavailable CHO medicines (.docx)</p>
+                        <p className="text-xs text-slate-400">Certify unavailable CHO medicines (.docx)</p>
                       </div>
                     </button>
                   )}
@@ -282,7 +282,7 @@ export default function StepReports({ caseData, onUpdate }) {
           )}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500 italic">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400 italic">
           No report templates available for this assistance type.
         </div>
       )}

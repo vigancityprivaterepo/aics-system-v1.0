@@ -163,7 +163,7 @@ export default function SettingsPage() {
                 <tab.icon className="h-[18px] w-[18px]" />
               </span>
               <span className="min-w-0">
-                <span className="block font-display text-[15px] font-bold text-[#0f2d52]">{tab.label}</span>
+                <span className="block font-display text-[13.5px] font-bold text-[#0f2d52]">{tab.label}</span>
                 <span className="mt-[3px] block text-xs text-gray-500">{tab.description}</span>
               </span>
             </button>

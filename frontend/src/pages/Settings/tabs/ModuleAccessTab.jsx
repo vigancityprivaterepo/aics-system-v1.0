@@ -74,7 +74,7 @@ export default function ModuleAccessTab({ fmt, setFmt, mergeSettings, users, set
       <div className="mb-4 border-b border-slate-100 pb-3">
         <h2 className="text-base font-semibold text-slate-900">Module Access by Office</h2>
       </div>
-      <p className="text-xs text-slate-500">Admin accounts always keep full access. City Health Office also covers CHO-role accounts.</p>
+      <p className="text-xs text-slate-400">Admin accounts always keep full access. City Health Office also covers CHO-role accounts.</p>
       <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <table className="min-w-full text-sm">
           <thead>
@@ -157,7 +157,7 @@ export default function ModuleAccessTab({ fmt, setFmt, mergeSettings, users, set
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">Module Access by Employee</h3>
-            <p className="mt-1 text-xs text-slate-500">Individual Allow or Block choices override the employee&apos;s office settings. Follow Office keeps the automatic office rule.</p>
+            <p className="mt-1 text-xs text-slate-400">Individual Allow or Block choices override the employee&apos;s office settings. Follow Office keeps the automatic office rule.</p>
           </div>
           <div className="w-full md:max-w-sm">
             <label className="portal-label">Employee</label>
@@ -245,7 +245,7 @@ export default function ModuleAccessTab({ fmt, setFmt, mergeSettings, users, set
             </div>
           </>
         ) : (
-          <div className="mt-4 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+          <div className="mt-4 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-sm text-slate-400">
             Select an employee to configure individual module access.
           </div>
         )}

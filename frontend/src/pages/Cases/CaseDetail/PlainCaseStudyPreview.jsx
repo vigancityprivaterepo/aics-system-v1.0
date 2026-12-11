@@ -103,7 +103,7 @@ export default function PlainCaseStudyPreview({ caseData }) {
         )}
         {state.error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-300 text-slate-500 text-sm">
-            <FileTextIcon className="h-8 w-8 text-slate-500" />
+            <FileTextIcon className="h-8 w-8 text-slate-400" />
             <p>Preview unavailable — backend may be offline or template is missing.</p>
           </div>
         )}

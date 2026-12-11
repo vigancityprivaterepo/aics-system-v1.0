@@ -304,7 +304,7 @@ export default function ClientForm() {
               <tbody className="divide-y divide-slate-100">
                 {family.length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="px-3 py-4 text-center text-slate-500">No household members added.</td>
+                    <td colSpan="6" className="px-3 py-4 text-center text-slate-400">No household members added.</td>
                   </tr>
                 ) : family.map((member, index) => {
                   const isStandard = STANDARD_RELATIONSHIPS.includes(member.relationship)
@@ -322,7 +322,7 @@ export default function ClientForm() {
                           className="portal-input"
                         />
                         {member.dateOfBirth && (
-                          <p className="mt-1 text-[13px] text-slate-500">Age: {calculateAge(member.dateOfBirth) ?? '-'}</p>
+                          <p className="mt-1 text-[11px] text-slate-500">Age: {calculateAge(member.dateOfBirth) ?? '-'}</p>
                         )}
                       </td>
                       <td className="px-3 py-2">
@@ -341,7 +341,7 @@ export default function ClientForm() {
                                 updateFamilyMember(index, 'relationship', '')
                                 updateFamilyMember(index, 'relationshipOther', '')
                               }}
-                              className="absolute right-2 text-slate-500 hover:text-slate-600 focus:outline-none text-xs"
+                              className="absolute right-2 text-slate-400 hover:text-slate-600 focus:outline-none text-xs"
                               title="Back to dropdown list"
                             >
                               ✕

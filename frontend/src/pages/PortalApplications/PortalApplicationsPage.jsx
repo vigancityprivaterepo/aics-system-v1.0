@@ -67,7 +67,7 @@ function MiniStageBar({ application }) {
           style={{ width: `${pct}%` }}
         />
       </span>
-      <span className="text-[13px] font-semibold text-slate-600">{pct}%</span>
+      <span className="text-[11.5px] font-semibold text-slate-600">{pct}%</span>
     </span>
   )
 }
@@ -401,13 +401,13 @@ export default function PortalApplicationsPage() {
     if (activeNavKey === 'monitoring') {
       const monitorable = applications.filter(app => app.status !== 'draft')
       return (
-        <div className="overflow-hidden rounded-md bg-white shadow-[0_0_1px_rgba(0,0,0,0.125),0_1px_3px_rgba(0,0,0,0.2)]">
+        <div className="overflow-hidden rounded-[14px] border border-slate-300/80 bg-white shadow-[0_1px_3px_rgba(15,45,82,0.06)]">
           <div className="border-b border-slate-100 px-6 py-4">
             <h3 className="font-display text-base font-bold text-[#0f2d52]">Application Monitoring</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Workflow tracker — current page</p>
+            <p className="text-xs text-slate-400 mt-0.5">Workflow tracker — current page</p>
           </div>
           {monitorable.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">No applications to monitor on this page.</p>
+            <p className="py-10 text-center text-sm text-slate-400">No applications to monitor on this page.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -437,7 +437,7 @@ export default function PortalApplicationsPage() {
                           {app.assistanceType?.replace(/_/g, ' ') || '—'}
                         </td>
                         <td className="table-cell">
-                          <span className={`inline-flex rounded-md px-2 py-0.5 text-[13px] font-medium capitalize ${APP_STATUS_CLASSES[app.status] || 'bg-slate-100 text-slate-600'}`}>
+                          <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium capitalize ${APP_STATUS_CLASSES[app.status] || 'bg-slate-100 text-slate-600'}`}>
                             {app.status?.replace(/_/g, ' ')}
                           </span>
                         </td>

@@ -66,7 +66,7 @@ export default function NarrativeOptionsSettings() {
       <div className="card overflow-hidden p-0">
         {visible.length === 0 ? <p className="p-5 text-sm text-slate-500">No options configured for this case type.</p> : visible.map((item) => (
           <div key={item.id} className="flex flex-col gap-3 border-b border-slate-100 p-4 last:border-0 sm:flex-row sm:items-start sm:justify-between">
-            <div><div className="flex items-center gap-2"><p className="font-medium text-slate-900">{item.label}</p>{!item.isActive && <span className="text-xs text-slate-500">Inactive</span>}</div><p className="mt-1 text-xs font-medium uppercase text-slate-500">{item.field === 'findings' ? 'Findings' : 'Presenting Problem'}</p><p className="mt-1 text-sm text-slate-600">{item.content}</p></div>
+            <div><div className="flex items-center gap-2"><p className="font-medium text-slate-900">{item.label}</p>{!item.isActive && <span className="text-xs text-slate-400">Inactive</span>}</div><p className="mt-1 text-xs font-medium uppercase text-slate-400">{item.field === 'findings' ? 'Findings' : 'Presenting Problem'}</p><p className="mt-1 text-sm text-slate-600">{item.content}</p></div>
             <div className="flex shrink-0 gap-2"><button type="button" className="portal-button-secondary text-xs" onClick={() => edit(item)}>Edit</button><button type="button" className="text-sm text-red-600" onClick={() => remove(item)}>Delete</button></div>
           </div>
         ))}

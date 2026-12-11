@@ -80,21 +80,21 @@ export default function GuaranteeLetterPreview({ caseData, clientData, burialDat
             </p>
           </div>
           <p className="text-center text-xs text-slate-500">Social Worker</p>
-          <p className="text-center text-xs text-slate-500">Vigan AICS Program</p>
-          <p className="text-center text-xs text-slate-500">Vigan AICS Program</p>
+          <p className="text-center text-xs text-slate-400">Vigan AICS Program</p>
+          <p className="text-center text-xs text-slate-400">Vigan AICS Program</p>
         </div>
         <div>
           <div className="border-b border-[#0c2340] pb-1 mb-1 text-center">
             <p className="font-bold text-[#0c2340]">Supervisor Name</p>
           </div>
           <p className="text-center text-xs text-slate-500">Supervising Social Welfare Officer</p>
-          <p className="text-center text-xs text-slate-500">Approving Authority</p>
+          <p className="text-center text-xs text-slate-400">Approving Authority</p>
         </div>
       </div>
 
       {/* Footer note */}
       <div className="mt-8 border-t border-slate-200 pt-3">
-        <p className="text-xs text-slate-500 text-center italic">
+        <p className="text-xs text-slate-400 text-center italic">
           This guarantee letter is valid only for the amount and purpose stated above. 
           Any alterations render this document void.
         </p>

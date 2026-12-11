@@ -277,7 +277,7 @@ export default function FuneralHomeDatabase() {
       {/* Search */}
       <div className="card mb-4">
         <div className="relative">
-          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             placeholder="Search funeral home name or address..."
@@ -375,7 +375,7 @@ export default function FuneralHomeDatabase() {
               <tbody>
                 {homes.map((h, idx) => (
                   <tr key={h.id} className="table-row">
-                    <td className="table-cell text-center font-mono text-xs text-slate-500">
+                    <td className="table-cell text-center font-mono text-xs text-slate-400">
                       {(page - 1) * PAGE_SIZE + idx + 1}
                     </td>
                     <td className="table-cell font-semibold text-brand-primary">{h.name}</td>
@@ -395,7 +395,7 @@ export default function FuneralHomeDatabase() {
                 ))}
                 {homes.length === 0 && !loading && (
                   <tr>
-                    <td colSpan={5} className="table-cell py-10 text-center text-sm text-slate-500">
+                    <td colSpan={5} className="table-cell py-10 text-center text-sm text-slate-400">
                       No funeral homes found.
                     </td>
                   </tr>

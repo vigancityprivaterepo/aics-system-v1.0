@@ -11,7 +11,7 @@ function FeatureItem({ icon, children }) {
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-emerald-200">
         {icon}
       </span>
-      <span className="text-[14.5px] leading-normal text-white/90">{children}</span>
+      <span className="text-[13px] leading-normal text-white/90">{children}</span>
     </li>
   )
 }
@@ -40,7 +40,7 @@ export default function LoginPage() {
         <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-6 py-3">
           <img src={logo} alt="City of Vigan seal" className="h-[38px] w-[38px] object-contain" />
           <div>
-            <p className="text-[12.5px] tracking-[0.04em] text-emerald-200/85">Republic of the Philippines</p>
+            <p className="text-[10.5px] tracking-[0.04em] text-emerald-200/85">Republic of the Philippines</p>
             <p className="font-display text-sm font-bold leading-tight">Vigan AICS Case Management System</p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function LoginPage() {
               <h2 className="mt-[22px] max-w-[20ch] font-display text-[25px] font-black leading-tight [text-wrap:pretty]">
                 Assistance to Individuals in Crisis Situation
               </h2>
-              <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-white/[0.78] [text-wrap:pretty]">
+              <p className="mt-3 max-w-[34ch] text-[13.5px] leading-relaxed text-white/[0.78] [text-wrap:pretty]">
                 City Social Welfare and Development Office — case intake, six-stage approval, and guarantee letter issuance in one system.
               </p>
             </div>
@@ -83,22 +83,22 @@ export default function LoginPage() {
               </FeatureItem>
             </ul>
 
-            <p className="relative mt-8 text-[13px] text-white/60">Protected under RA 10173 — Data Privacy Act of 2012</p>
+            <p className="relative mt-8 text-[11.5px] text-white/60">Protected under RA 10173 — Data Privacy Act of 2012</p>
           </div>
 
           {/* Sign-in form */}
           <div className="flex min-w-0 flex-col justify-center px-9 py-11">
-            <span className="inline-flex items-center gap-[7px] self-start rounded-full bg-[#ecfdf5] px-[11px] py-[5px] text-[13px] font-bold uppercase tracking-[0.05em] text-[#047857]">
+            <span className="inline-flex items-center gap-[7px] self-start rounded-full bg-[#ecfdf5] px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.05em] text-[#047857]">
               Staff Sign-in
             </span>
             <h1 className="mt-4 font-display text-[26px] font-bold tracking-[-0.01em] text-[#0f2d52]">Sign in to AICS</h1>
-            <p className="mt-1.5 text-[15px] text-gray-500">Use the account issued by the CSWDO administrator.</p>
+            <p className="mt-1.5 text-[13.5px] text-gray-500">Use the account issued by the CSWDO administrator.</p>
 
             <form onSubmit={handleSubmit} className="mt-[26px] flex flex-col gap-4">
               <div>
-                <label htmlFor="identifier" className="mb-[7px] block text-[14.5px] font-semibold text-slate-700">Username</label>
+                <label htmlFor="identifier" className="mb-[7px] block text-[13px] font-semibold text-slate-700">Username</label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16.5 19.5v-1.2a3.3 3.3 0 0 0-3.3-3.3h-2.4a3.3 3.3 0 0 0-3.3 3.3v1.2" /><circle cx="12" cy="9" r="3" /></svg>
                   </span>
                   <input
@@ -115,9 +115,9 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label htmlFor="password" className="mb-[7px] block text-[14.5px] font-semibold text-slate-700">Password</label>
+                <label htmlFor="password" className="mb-[7px] block text-[13px] font-semibold text-slate-700">Password</label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="1.8" /><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" /></svg>
                   </span>
                   <input
@@ -134,7 +134,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[9px] text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[9px] text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
                   >
                     {showPassword ? (
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 12s3-7 9.5-7 9.5 7 9.5 7-3 7-9.5 7S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.5" /><path d="m4 20 16-16" /></svg>
@@ -145,7 +145,7 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-[9px] text-[14.5px] text-slate-600">
+              <label className="inline-flex items-center gap-[9px] text-[13px] text-slate-600">
                 <input type="checkbox" className="h-4 w-4 accent-[#059669]" />
                 Keep me signed in on this workstation
               </label>
@@ -165,7 +165,7 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white px-6 py-3.5 text-center text-[13px] text-slate-500">
+      <footer className="border-t border-slate-200 bg-white px-6 py-3.5 text-center text-[11.5px] text-slate-400">
         2026 City Government of Vigan &bull; City Management Information Systems Division &bull; AICS Program
       </footer>
     </div>

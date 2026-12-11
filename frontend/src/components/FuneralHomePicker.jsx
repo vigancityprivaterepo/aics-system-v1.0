@@ -53,7 +53,7 @@ export default function FuneralHomePicker({ value, onChange, onSelect, placehold
   return (
     <div ref={containerRef} className="relative">
       <div className="relative">
-        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
         <input
           type="text"
           value={value || ''}
@@ -80,7 +80,7 @@ export default function FuneralHomePicker({ value, onChange, onSelect, placehold
               <p className="text-xs text-slate-500">
                 {home.ownerName || 'Owner not set'}
               </p>
-              {home.address ? <p className="truncate text-xs text-slate-500">{home.address}</p> : null}
+              {home.address ? <p className="truncate text-xs text-slate-400">{home.address}</p> : null}
             </li>
           ))}
         </ul>

@@ -8,25 +8,19 @@ export default {
         // off-white instead of pure #fff, cutting glare app-wide in one place.
         white: '#f9fafa',
         brand: {
-          primary: '#047857',     // AdminLTE emerald, as in VUCRMS (was navy #0f2d52)
+          primary: '#0f2d52',     // richer navy (was flat #0c2340)
           green: '#10b981',       // emerald — unchanged
           teal: '#059669',        // emerald dark — unchanged
           dark: '#064e3b',        // sidebar from-color — unchanged
           darker: '#065f46',      // sidebar to-color — unchanged
-          bg: '#f4f6f9',          // AdminLTE content background
+          bg: '#f6f7f9',          // neutral off-white (was mintish #f0fdf4)
           light: '#f0f4f8',       // neutral light (was mint #ecfdf5)
           muted: '#6b7280',       // consistent muted text token
         },
       },
-      // Larger small text for case makers: xs 12->13.5px, sm 14->15px.
-      fontSize: {
-        xs: ['0.84375rem', { lineHeight: '1.2rem' }],
-        sm: ['0.9375rem', { lineHeight: '1.375rem' }],
-      },
       fontFamily: {
-        // One typeface, AdminLTE's Source Sans (self-hosted, public/fonts), as in VUCRMS.
-        display: ['"Source Sans 3"', '"Source Sans Pro"', 'system-ui', 'sans-serif'],
-        body: ['"Source Sans 3"', '"Source Sans Pro"', 'system-ui', 'sans-serif'],
+        display: ['Merriweather', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },
       animation: {

@@ -30,33 +30,20 @@ const CASE_CHILDREN = [
   { label: 'Plain AICS', type: 'plain',   Icon: FileTextIcon,  available: true  },
 ]
 
-// ── Top-bar module tab styling: white AdminLTE bar ─────────────────────────────
-// Each tab leads with a green icon (NavTile); the open module is solid emerald.
-const TAB_BASE = 'inline-flex shrink-0 items-center gap-2 rounded-md px-2.5 py-2 text-[16px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
-const TAB_ACTIVE = 'nav-on bg-[#047857] text-white font-semibold shadow-sm'
-const TAB_IDLE = 'text-[#343a40] font-medium hover:bg-[#ecfdf5] hover:text-[#047857]'
-
-function NavTile({ Icon, mobile }) {
-  if (!Icon) return null
-  return (
-    <span
-      className="nav-tile inline-flex h-6 w-6 shrink-0 items-center justify-center"
-      aria-hidden="true"
-    >
-      <Icon className={mobile ? 'h-5 w-5' : 'h-[19px] w-[19px]'} />
-    </span>
-  )
-}
+// ── Top-bar module tab styling (from the V.1.2 design) ────────────────────────
+const TAB_BASE = 'inline-flex shrink-0 items-center gap-[6px] rounded-[8px] px-[9px] py-[7px] text-[12.5px] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+const TAB_ACTIVE = 'bg-[#ecfdf5] text-[#065f46] font-semibold'
+const TAB_IDLE = 'text-slate-600 font-medium hover:bg-slate-100 hover:text-[#0f2d52]'
 
 // Below lg the tabs live in the hamburger panel as a vertical list.
-const MOBILE_BASE = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-base text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
+const MOBILE_BASE = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-emerald-400'
 const MobileNavContext = createContext(false)
 
 function TabBadge({ count, tone = 'rose', pulse = false }) {
   if (!count) return null
   const bg = tone === 'red' ? 'bg-[#dc2626]' : tone === 'emerald' ? 'bg-[#059669]' : 'bg-[#f43f5e]'
   return (
-    <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[12px] font-bold text-white ${bg} ${pulse ? 'animate-pulse' : ''}`}>
+    <span className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-[5px] text-[10px] font-bold text-white ${bg} ${pulse ? 'animate-pulse' : ''}`}>
       {count > 99 ? '99+' : count}
     </span>
   )
@@ -73,7 +60,7 @@ function ModuleTab({ to, Icon, label, badge = 0, badgeTone = 'rose', end = false
       onClick={(event) => launchFromNav(event, navigate, to)}
       className={({ isActive }) => `${mobile ? MOBILE_BASE : TAB_BASE} ${isActive ? TAB_ACTIVE : TAB_IDLE}`}
     >
-      <NavTile Icon={Icon} label={label} mobile={mobile} />
+      {Icon && <Icon className={`${mobile ? 'h-[18px] w-[18px]' : 'h-[15px] w-[15px]'} shrink-0`} />}
       {label}
       {mobile ? <span className="ml-auto"><TabBadge count={badge} tone={badgeTone} /></span> : <TabBadge count={badge} tone={badgeTone} />}
     </NavLink>
@@ -129,7 +116,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
           aria-expanded={expanded}
           className={`${MOBILE_BASE} ${active ? TAB_ACTIVE : TAB_IDLE}`}
         >
-          <NavTile Icon={Icon} label={label} mobile />
+          {Icon && <Icon className="h-[18px] w-[18px] shrink-0" />}
           {label}
           <span className="ml-auto flex items-center gap-2">
             <TabBadge count={badge} tone={badgeTone} pulse={badgePulse} />
@@ -137,7 +124,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
           </span>
         </button>
         {expanded && (
-          <div className="ml-[26px] mt-0.5 space-y-0.5 border-l border-slate-200 pl-3">
+          <div className="ml-[22px] mt-0.5 space-y-0.5 border-l border-slate-200 pl-3">
             {items.map((item) => (
               <Link
                 key={item.to}
@@ -165,7 +152,7 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
         aria-expanded={open}
         className={`${TAB_BASE} ${active ? TAB_ACTIVE : TAB_IDLE}`}
       >
-        <NavTile Icon={Icon} label={label} />
+        {Icon && <Icon className="h-[15px] w-[15px] shrink-0" />}
         {label}
         <TabBadge count={badge} tone={badgeTone} pulse={badgePulse} />
         <ChevronDownIcon className={`h-3 w-3 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -182,14 +169,14 @@ function DropdownTab({ label, Icon, active, badge = 0, badgeTone = 'rose', badge
               title={item.title}
               data-launch-tab
               onClick={(event) => launchFromNav(event, navigate, item.to)}
-              className={`flex items-center gap-2.5 px-4 py-2.5 text-[15px] font-medium transition-colors ${
+              className={`flex items-center gap-2.5 px-4 py-2.5 text-[13px] font-medium transition-colors ${
                 item.active ? 'bg-[#ecfdf5] text-[#065f46]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#0f2d52]'
               }`}
             >
               {item.Icon && <item.Icon className="h-4 w-4 shrink-0" />}
               {item.label}
               {(item.badge ?? 0) > 0 && (
-                <span className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#f43f5e] px-[5px] text-[12px] font-bold text-white">
+                <span className="ml-auto inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#f43f5e] px-[5px] text-[10px] font-bold text-white">
                   {item.badge > 99 ? '99+' : item.badge}
                 </span>
               )}
@@ -264,7 +251,7 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
         <BellIcon className="h-[17px] w-[17px]" />
         {totalCount > 0 && (
           <span className="absolute -right-[5px] -top-[5px] flex h-[18px] min-w-[18px] items-center justify-center rounded-full
-            border-2 border-white bg-[#dc2626] px-1 text-[12px] font-bold leading-none text-white">
+            border-2 border-white bg-[#dc2626] px-1 text-[10px] font-bold leading-none text-white">
             {totalCount > 99 ? '99+' : totalCount}
           </span>
         )}
@@ -274,12 +261,12 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
         <div className="absolute right-0 top-12 z-40 w-80 max-w-[90vw] rounded-xl border border-slate-200 bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <p className="text-sm font-semibold text-slate-800">Notifications</p>
-            {totalCount > 0 && <span className="text-xs text-slate-500">{totalCount} pending</span>}
+            {totalCount > 0 && <span className="text-xs text-slate-400">{totalCount} pending</span>}
           </div>
           <div className="max-h-80 overflow-y-auto">
             {returnedItems.length > 0 && (
               <>
-                <p className="bg-slate-50 px-4 py-1.5 text-[13px] font-semibold text-slate-600">Returned to you</p>
+                <p className="bg-slate-50 px-4 py-1.5 text-[11px] font-semibold text-slate-600">Returned to you</p>
                 <ul className="divide-y divide-slate-100 border-b border-slate-100">
                   {returnedItems.map((c) => (
                     <li key={c.id}>
@@ -290,7 +277,7 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-bold text-brand-primary">{c.caseNumber ?? '—'}</span>
-                          <span className="badge badge-slate text-[12px]">{typeLabel(c.assistanceType)}</span>
+                          <span className="badge badge-slate text-[10px]">{typeLabel(c.assistanceType)}</span>
                         </div>
                         <p className="mt-1 truncate text-sm font-medium text-slate-700">{c.beneficiaryName || c.clientName}</p>
                         <p className="mt-0.5 text-xs text-slate-600">
@@ -303,7 +290,7 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
               </>
             )}
             {items.length === 0 && returnedItems.length === 0 ? (
-              <p className="px-4 py-6 text-center text-sm text-slate-500">You're all caught up — nothing pending on your queue.</p>
+              <p className="px-4 py-6 text-center text-sm text-slate-400">You're all caught up — nothing pending on your queue.</p>
             ) : items.length === 0 ? null : (
               <ul className="divide-y divide-slate-100">
                 {items.map((c) => (
@@ -315,7 +302,7 @@ function NotificationBell({ count, items, returnedItems = [], viewAllHref, canVi
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-bold text-brand-primary">{c.caseNumber ?? '—'}</span>
-                        <span className="badge badge-slate text-[12px]">{typeLabel(c.assistanceType)}</span>
+                        <span className="badge badge-slate text-[10px]">{typeLabel(c.assistanceType)}</span>
                       </div>
                       <p className="mt-1 truncate text-sm font-medium text-slate-700">{c.beneficiaryName || c.clientName}</p>
                       <p className="mt-0.5 text-xs text-slate-500">{NOTIFICATION_QUEUE_LABEL[c.queue] || 'Pending your action'}</p>
@@ -381,12 +368,12 @@ function UserMenu({ user, roleLabel, initials, onProfile, onLogout }) {
             }}
           />
         ) : null}
-        <span className={`${user?.photoUrl ? 'hidden' : ''} inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#047857] text-[14px] font-bold tracking-[0.02em] text-white`}>
+        <span className={`${user?.photoUrl ? 'hidden' : ''} inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#0f2d52] text-[12.5px] font-bold tracking-[0.02em] text-white`}>
           {initials}
         </span>
         <span className="hidden flex-col items-start leading-tight sm:flex">
-          <span className="text-[14.5px] font-semibold text-slate-800">{user?.name || 'User'}</span>
-          <span className="text-[13px] text-gray-500">{roleLabel}</span>
+          <span className="text-[13px] font-semibold text-slate-800">{user?.name || 'User'}</span>
+          <span className="text-[11px] text-gray-500">{roleLabel}</span>
         </span>
         <ChevronDownIcon className={`h-3.5 w-3.5 text-gray-500 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -394,13 +381,13 @@ function UserMenu({ user, roleLabel, initials, onProfile, onLogout }) {
       {open && (
         <div className="absolute right-0 top-full z-40 mt-1.5 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl">
           <div className="border-b border-slate-100 px-4 pb-2.5 pt-1.5 sm:hidden">
-            <p className="truncate text-[14.5px] font-semibold text-slate-800">{user?.name || 'User'}</p>
-            <p className="text-[13px] text-gray-500">{roleLabel}</p>
+            <p className="truncate text-[13px] font-semibold text-slate-800">{user?.name || 'User'}</p>
+            <p className="text-[11px] text-gray-500">{roleLabel}</p>
           </div>
           <button
             type="button"
             onClick={() => { setOpen(false); onProfile() }}
-            className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[14.5px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0f2d52]"
+            className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0f2d52]"
           >
             <UsersIcon className="h-4 w-4 shrink-0" />
             My Profile
@@ -408,7 +395,7 @@ function UserMenu({ user, roleLabel, initials, onProfile, onLogout }) {
           <button
             type="button"
             onClick={() => { setOpen(false); onLogout() }}
-            className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[14.5px] font-medium text-red-600 transition-colors hover:bg-red-50"
+            className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] font-medium text-red-600 transition-colors hover:bg-red-50"
           >
             <LogoutIcon className="h-4 w-4 shrink-0" />
             Sign out
@@ -657,18 +644,18 @@ export default function AppLayout() {
   return (
     // No overflow-x-hidden on this wrapper: an overflow clip here would become the
     // header's scroll container and break position:sticky. <main> guards width instead.
-    // The page background (City Hall photo behind a pale wash) is on <body>, index.css.
-    <div className="min-h-screen min-w-0 pb-10">
+    <div className="min-h-screen min-w-0 bg-[#e5e8ec] pb-10">
 
       {/* ── Sticky top bar ── */}
       {/* Two stacked rows, like Tabler's reference header: brand + utility
           cluster on their own row, module nav on a second row underneath.
-          The bars and <main> all use the full screen width with the same
-          side padding, so the brand, nav and page content line up at any
-          browser zoom. */}
-      <header className="sticky top-0 z-30 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+          The white bar itself is full-bleed, but its content sits in the
+          same mx-auto max-w-[1560px] column as <main> below, so the brand
+          mark and nav line up with the page content instead of hugging the
+          viewport edges while the body content is centered. */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
         {/* Row 1: brand + utility cluster */}
-        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-[1560px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-1.5">
           <button
             type="button"
@@ -683,8 +670,8 @@ export default function AppLayout() {
           <Link to="/" className="flex min-w-0 items-center gap-2.5 py-1.5">
             <img src={logo} alt="City of Vigan seal" className="h-9 w-9 shrink-0 object-contain" />
             <span className="flex flex-col leading-tight">
-              <span className="whitespace-nowrap font-display text-[19px] font-light text-[#343a40]">Vigan <b className="font-semibold text-[#047857]">AICS</b></span>
-              <span className="hidden whitespace-nowrap text-[13.5px] text-gray-500 min-[400px]:inline">Case Management System</span>
+              <span className="whitespace-nowrap font-display text-[15px] font-black tracking-[-0.01em] text-[#065f46]">Vigan AICS</span>
+              <span className="hidden whitespace-nowrap text-[10.5px] font-medium text-gray-500 min-[400px]:inline">Case Management System</span>
             </span>
           </Link>
           </div>
@@ -694,8 +681,8 @@ export default function AppLayout() {
               <button
                 type="button"
                 onClick={() => navigate('/cases/new')}
-                className="inline-flex h-[38px] items-center gap-[7px] rounded-md border border-[#047857] bg-[#047857] px-3.5
-                  text-[15px] font-semibold text-white transition-all hover:border-[#065f46] hover:bg-[#065f46] hover:shadow-md
+                className="inline-flex h-[38px] items-center gap-[7px] rounded-[10px] border border-[#10b981] bg-[#10b981] px-3.5
+                  text-[13px] font-semibold text-white transition-colors hover:border-[#059669] hover:bg-[#059669]
                   outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -728,14 +715,12 @@ export default function AppLayout() {
             only has two tabs, so justify-between would shove them to
             opposite corners of the row — keep those two clumped together
             on the left instead. */}
-        <div className="hidden border-t border-[#dee2e6] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)] lg:block">
-          <nav
-            aria-label="Primary modules"
-            className={`flex w-full flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 px-4 py-1.5 sm:px-6`}
-          >
-            <ModuleNav {...moduleNavProps} />
-          </nav>
-        </div>
+        <nav
+          aria-label="Primary modules"
+          className={`mx-auto hidden w-full max-w-[1560px] flex-wrap items-center ${isCityHealthOffice ? 'justify-start' : 'justify-between'} gap-1 border-t border-slate-100 px-4 py-1.5 sm:px-6 lg:flex`}
+        >
+          <ModuleNav {...moduleNavProps} />
+        </nav>
 
         {/* Below lg: the same modules as a vertical list under the top bar. */}
         {mobileNavOpen && (
@@ -744,7 +729,7 @@ export default function AppLayout() {
             <nav
               id="mobile-module-nav"
               aria-label="Primary modules"
-              className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] space-y-0.5 overflow-y-auto border-b border-[#dee2e6] border-t bg-white px-3 py-2 shadow-lg lg:hidden"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] space-y-0.5 overflow-y-auto border-b border-slate-200 bg-white px-3 py-2 shadow-lg lg:hidden"
             >
               <MobileNavContext.Provider value={true}>
                 <ModuleNav {...moduleNavProps} />
@@ -757,7 +742,7 @@ export default function AppLayout() {
       <MyProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
 
       {/* ── Page content ── */}
-      <main className="min-w-0 w-full overflow-x-hidden px-4 py-5 sm:px-6">
+      <main className="mx-auto min-w-0 w-full max-w-[1560px] overflow-x-hidden px-4 py-5 sm:px-6">
         <div ref={pageRef} data-launch-page>
           <Outlet />
         </div>

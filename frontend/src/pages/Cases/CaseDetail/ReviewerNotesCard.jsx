@@ -32,7 +32,7 @@ export default function ReviewerNotesCard({ caseData }) {
 
   return (
     <div className="card mb-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Reviewer Notes</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Reviewer Notes</p>
 
       {active && (
         <div className="mt-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm">

@@ -323,7 +323,7 @@ export default function CaseDetailLayout() {
             <span className={`badge ${TYPE_BADGE_CLASS[caseData.assistanceType] || 'badge-slate'}`}>
               {TYPE_LABELS[caseData.assistanceType] || caseData.assistanceType}
             </span>
-            <span className="text-xs text-slate-500">SW: {caseData.socialWorkerName}</span>
+            <span className="text-xs text-slate-400">SW: {caseData.socialWorkerName}</span>
             {permissions.canReassign && (
               <button onClick={openReassign} className="text-xs font-medium text-brand-green underline underline-offset-2">
                 Transfer

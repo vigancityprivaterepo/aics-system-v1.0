@@ -171,7 +171,7 @@ function DocumentsSection({ application }) {
             >
               <div className="min-w-0 flex-1">
                 <p className="text-base font-semibold leading-6 text-slate-800">{document.documentType}</p>
-                <p className="mt-2 break-words text-xs leading-5 text-slate-500">{document.originalName}</p>
+                <p className="mt-2 break-words text-xs leading-5 text-slate-400">{document.originalName}</p>
               </div>
               <span className="text-xs font-medium text-emerald-700">Open ↗</span>
             </button>
@@ -319,24 +319,24 @@ export default function PortalApplicationReviewPanel({
             <div>
               <h2 className="text-base font-semibold text-slate-800">{selectedApplication.referenceNumber || 'Pending reference number'}</h2>
               <p className="text-sm text-slate-500 capitalize mt-0.5">{selectedApplication.assistanceType} assistance</p>
-              <p className="mt-2 text-xs font-medium text-slate-500">
+              <p className="mt-2 text-xs font-medium text-slate-400">
                 {reviewSteps[activeStepIndex]?.label || 'Overview'} Section
               </p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[280px]">
               <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-xs font-medium text-slate-500">Status</p>
+                <p className="text-xs font-medium text-slate-400">Status</p>
                 <span className={`mt-2 inline-flex badge ${statusClasses[selectedApplication.status] || statusClasses.submitted}`}>
                   {formatStatus(selectedApplication.status)}
                 </span>
               </div>
               <div className="rounded-lg border border-slate-200 bg-white p-3">
-                <p className="text-xs font-medium text-slate-500">Applicant</p>
+                <p className="text-xs font-medium text-slate-400">Applicant</p>
                 <p className="mt-2 text-sm font-semibold text-slate-800">
                   {selectedApplication.applicant?.firstName} {selectedApplication.applicant?.lastName}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{selectedApplication.applicant?.email || 'No email provided'}</p>
+                <p className="mt-1 text-xs text-slate-400">{selectedApplication.applicant?.email || 'No email provided'}</p>
               </div>
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function PortalApplicationReviewPanel({
           >
             Back
           </button>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-slate-400">
             Step {activeStepIndex + 1} of {reviewSteps.length}
           </div>
           <button

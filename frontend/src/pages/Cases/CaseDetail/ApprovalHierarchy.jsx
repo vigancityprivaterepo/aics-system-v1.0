@@ -18,7 +18,7 @@ export default function ApprovalHierarchy({ reviewFlow }) {
             ? 'bg-red-500 text-white'
             : isCurrent
             ? 'bg-[#0f2d52] text-white ring-4 ring-[#0f2d52]/10'
-            : 'border-2 border-slate-300 bg-white text-slate-500'
+            : 'border-2 border-slate-300 bg-white text-slate-400'
 
           const lineClass  = isDone ? 'bg-emerald-300' : 'bg-slate-200'
           const badgeClass = isDone ? 'badge-green' : isRejected ? 'badge-red' : isCurrent ? 'badge-blue' : 'badge-slate'
@@ -39,7 +39,7 @@ export default function ApprovalHierarchy({ reviewFlow }) {
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-slate-800 leading-tight">{row.label}</p>
                   <p className="text-xs text-slate-500 mt-0.5">{row.assignee?.name || 'No assignee configured'}</p>
-                  <p className="text-xs text-slate-500 mt-1">{row.title}</p>
+                  <p className="text-xs text-slate-400 mt-1">{row.title}</p>
                   {row.approval?.actedAt && (
                     <p className="text-xs text-slate-500 mt-1">
                       {actionDateLabel}: {formatDate(row.approval.actedAt)}

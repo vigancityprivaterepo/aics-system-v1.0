@@ -51,7 +51,7 @@ export default function RfidScanButton({ onClientFound, disabled = false, classN
 }
 
 function RfidIcon({ active, scanning }) {
-  return <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-all ${active ? (scanning ? 'animate-pulse text-emerald-400' : 'text-emerald-600') : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+  return <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-all ${active ? (scanning ? 'animate-pulse text-emerald-400' : 'text-emerald-600') : 'text-slate-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
     <rect x="2" y="6" width="20" height="13" rx="2" strokeLinecap="round" /><path strokeLinecap="round" d="M15.5 10.5a3 3 0 0 1 0 4" /><path strokeLinecap="round" d="M17.5 8.5a6 6 0 0 1 0 8" /><rect x="6" y="10" width="5" height="4" rx="0.5" />
   </svg>
 }

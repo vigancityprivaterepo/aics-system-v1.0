@@ -109,7 +109,7 @@ export default function HospitalCaseStudyPreview({ caseData }) {
           <div className="flex items-center gap-1.5 px-2">
             <FileTextIcon className="h-4 w-4 text-brand-primary" />
             <span className="text-sm font-semibold text-slate-700">{currentDoc.label}</span>
-            <span className="text-xs text-slate-500">({docIndex + 1} / {DOCS.length})</span>
+            <span className="text-xs text-slate-400">({docIndex + 1} / {DOCS.length})</span>
           </div>
 
           <button
@@ -160,7 +160,7 @@ export default function HospitalCaseStudyPreview({ caseData }) {
         )}
         {error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-300 text-slate-500 text-sm">
-            <FileTextIcon className="h-8 w-8 text-slate-500" />
+            <FileTextIcon className="h-8 w-8 text-slate-400" />
             <p>Preview unavailable — backend may be offline or template is missing.</p>
           </div>
         )}

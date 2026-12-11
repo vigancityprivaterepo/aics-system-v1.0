@@ -23,10 +23,10 @@ const CASE_TYPES = [
 
 function StepPill({ number, label, active }) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-[13px] py-[7px] text-[14px] font-semibold ${
-      active ? 'bg-[#0f2d52] text-white' : 'bg-slate-100 text-slate-500'
+    <span className={`inline-flex items-center gap-2 rounded-full px-[13px] py-[7px] text-[12.5px] font-semibold ${
+      active ? 'bg-[#0f2d52] text-white' : 'bg-slate-100 text-slate-400'
     }`}>
-      <span className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full text-[12.5px] font-bold ${
+      <span className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10.5px] font-bold ${
         active ? 'bg-white/20' : 'bg-[#0f2d52]/10'
       }`}>
         {number}
@@ -194,14 +194,14 @@ export default function NewCase() {
                   }`}
               >
                 {!caseType.available && (
-                  <span className="absolute top-2 right-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500 bg-slate-100 rounded px-1.5 py-0.5">Soon</span>
+                  <span className="absolute top-2 right-2 text-[9px] font-semibold uppercase tracking-wide text-slate-400 bg-slate-100 rounded px-1.5 py-0.5">Soon</span>
                 )}
                 <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${caseType.iconBg}`}>
                   <caseType.Icon className={`h-[21px] w-[21px] ${caseType.iconColor}`} />
                 </span>
                 <div>
                   <p className="font-display text-[15px] font-bold text-[#0f2d52]">{caseType.label}</p>
-                  <p className="mt-0.5 text-[14px] leading-normal text-gray-500">{caseType.desc}</p>
+                  <p className="mt-0.5 text-[12.5px] leading-normal text-gray-500">{caseType.desc}</p>
                 </div>
               </button>
             ))}
@@ -218,7 +218,7 @@ export default function NewCase() {
                 <button
                   type="button"
                   onClick={goBack}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-slate-300 bg-white px-3 text-[14px] font-semibold text-slate-600 transition-colors hover:bg-slate-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-slate-300 bg-white px-3 text-[12.5px] font-semibold text-slate-600 transition-colors hover:bg-slate-50"
                 >
                   <ChevronLeftIcon className="h-3.5 w-3.5" />
                   Change type
@@ -257,10 +257,10 @@ export default function NewCase() {
                       {selectedClient.caseNumber} — {selectedClient.barangay}, {selectedClient.municipality}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {selectedClient.is4ps && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[13px] font-semibold text-slate-600">4Ps</span>}
-                      {selectedClient.isPwd && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[13px] font-semibold text-slate-600">PWD</span>}
-                      {selectedClient.isSenior && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[13px] font-semibold text-slate-600">Senior Citizen</span>}
-                      {selectedClient.isSoloParent && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[13px] font-semibold text-slate-600">Solo Parent</span>}
+                      {selectedClient.is4ps && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">4Ps</span>}
+                      {selectedClient.isPwd && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">PWD</span>}
+                      {selectedClient.isSenior && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">Senior Citizen</span>}
+                      {selectedClient.isSoloParent && <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">Solo Parent</span>}
                     </div>
                   </div>
                   <span className="text-xl text-[#047857]">✓</span>
@@ -272,12 +272,12 @@ export default function NewCase() {
           {!selectedClient && (
             <div className="card w-full">
               <h2 className="font-display text-[15px] font-bold text-[#0f2d52]">No profile yet?</h2>
-              <p className="mt-2 max-w-prose text-[14px] leading-relaxed text-gray-500 [text-wrap:pretty]">
+              <p className="mt-2 max-w-prose text-[12.5px] leading-relaxed text-gray-500 [text-wrap:pretty]">
                 Register the beneficiary first — the new profile carries over into this {assistanceType ? TYPE_LABEL[assistanceType] : 'AICS'} case automatically.
               </p>
               <button
                 onClick={() => navigate('/clients/new', { state: { returnTo: { assistanceType } } })}
-                className="mt-3.5 inline-flex h-10 items-center gap-[7px] rounded-[10px] border border-[#0f2d52] bg-[#0f2d52] px-4 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#164070]"
+                className="mt-3.5 inline-flex h-10 items-center gap-[7px] rounded-[10px] border border-[#0f2d52] bg-[#0f2d52] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#164070]"
               >
                 <PlusIcon className="h-[15px] w-[15px]" />
                 Register new client

@@ -188,11 +188,11 @@ export default function CaseStudySignaturePanel({ caseData, onUpdated }) {
 
         {reportSignature.canUploadCurrentStage && (
           <div className="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-8 hover:border-brand-primary hover:bg-brand-bg transition-all">
-            <UploadIcon className="h-7 w-7 text-slate-500" />
+            <UploadIcon className="h-7 w-7 text-slate-400" />
             <p className="text-sm font-medium text-slate-600">
               {uploading ? 'Uploading...' : `Upload Signed PDF for ${activeStage?.label ?? 'Current Signer'}`}
             </p>
-            <p className="text-xs text-slate-500">PDF only, max 10 MB</p>
+            <p className="text-xs text-slate-400">PDF only, max 10 MB</p>
             <button
               type="button"
               disabled={uploading}
