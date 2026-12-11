@@ -67,7 +67,7 @@ export default function CaseActionBar({
           <p className="mt-1 whitespace-pre-wrap text-slate-600">
             Reason: {caseData.cancelReason || 'No reason was recorded.'}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             This case number stays retired — it will not be reused for a new case.
           </p>
         </div>

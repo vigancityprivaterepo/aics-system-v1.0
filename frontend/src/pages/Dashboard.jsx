@@ -312,13 +312,13 @@ export default function Dashboard() {
           <div className="absolute -right-10 -top-10 h-[180px] w-[180px] rounded-full bg-emerald-400/[0.18]" aria-hidden="true" />
           <div className="absolute -bottom-[60px] right-[30px] h-[140px] w-[140px] rounded-full bg-white/[0.06]" aria-hidden="true" />
           <div className="relative">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.14] px-2.5 py-[5px] text-[11px] font-semibold uppercase tracking-[0.04em] text-emerald-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.14] px-2.5 py-[5px] text-[13px] font-semibold uppercase tracking-[0.04em] text-emerald-200">
               Fiscal Year {new Date().getFullYear()}
             </span>
             <h2 className="mt-3.5 max-w-[24ch] font-display text-[22px] font-bold leading-snug text-white [text-wrap:pretty]">
               {greeting}, {firstName}
             </h2>
-            <p className="mt-2 max-w-[34ch] text-[13.5px] leading-relaxed text-white/[0.78] [text-wrap:pretty]">
+            <p className="mt-2 max-w-[34ch] text-[15px] leading-relaxed text-white/[0.78] [text-wrap:pretty]">
               {pendingReviewCount > 0
                 ? `${pendingReviewCount} ${pendingReviewCount === 1 ? 'case is' : 'cases are'} waiting on review or approval today`
                 : 'No cases are waiting on review or approval right now'}
@@ -330,7 +330,7 @@ export default function Dashboard() {
           <div className="relative mt-[18px]">
             <Link
               to="/my-queue"
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#10b981] px-[18px] text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)] transition-colors hover:bg-[#34d399]"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-[#10b981] px-[18px] text-[14.5px] font-bold text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)] transition-colors hover:bg-[#34d399]"
             >
               Review pending queue
               <ArrowRightIcon className="h-[15px] w-[15px]" />
@@ -397,12 +397,12 @@ export default function Dashboard() {
           >
             <span className="info-box-icon w-16" style={{ backgroundColor: queue.fill }}>
               <span className="text-2xl font-bold leading-none">{queue.count}</span>
-              <span className="mt-1 text-[9px] font-semibold uppercase tracking-wide opacity-80">cases</span>
+              <span className="mt-1 text-[11px] font-semibold uppercase tracking-wide opacity-80">cases</span>
             </span>
             <div className="info-box-content">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Operational Queue</p>
+              <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-500">Operational Queue</p>
               <p className="mt-0.5 text-sm font-semibold text-[#212529] transition-colors group-hover:text-[#047857]">{queue.label}</p>
-              <p className="mt-0.5 text-[11px] text-slate-400">Tap to open filtered list</p>
+              <p className="mt-0.5 text-[13px] text-slate-500">Tap to open filtered list</p>
             </div>
           </Link>
         ))}
@@ -413,7 +413,7 @@ export default function Dashboard() {
           <div className="card-header flex items-start justify-between gap-3">
             <div>
               <h3 className="font-display text-base font-semibold text-slate-800">Cases by Type</h3>
-              <p className="text-xs text-slate-400 mt-0.5">{PERIOD_KICKER[trendPeriod]}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{PERIOD_KICKER[trendPeriod]}</p>
             </div>
             <div className="flex flex-col items-end gap-2">
               <select
@@ -491,7 +491,7 @@ export default function Dashboard() {
         <div className="card card-outline flex flex-col">
           <div className="card-header">
             <h3 className="font-display text-base font-bold text-slate-800">Barangays</h3>
-            <p className="text-xs text-slate-400 mt-0.5">All-time cases, every barangay served</p>
+            <p className="text-xs text-slate-500 mt-0.5">All-time cases, every barangay served</p>
           </div>
 
           {(() => {
@@ -501,7 +501,7 @@ export default function Dashboard() {
             const BAR_COLOR = '#10b981'
 
             if (data.length === 0) {
-              return <p className="text-center text-xs text-slate-400 py-10">No data available</p>
+              return <p className="text-center text-xs text-slate-500 py-10">No data available</p>
             }
 
             return (
@@ -537,7 +537,7 @@ export default function Dashboard() {
         <div className="card-header flex items-center justify-between">
           <div>
             <h3 className="font-display text-base font-bold text-slate-800">Recent Cases</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Last 6 cases across all types</p>
+            <p className="text-xs text-slate-500 mt-0.5">Last 6 cases across all types</p>
           </div>
           <Link to="/cases" className="portal-button-secondary text-xs">
             View All <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -567,7 +567,7 @@ export default function Dashboard() {
                     <td className="table-cell font-medium">
                       {c.beneficiaryName || c.clientName}
                       {c.beneficiaryName && (
-                        <p className="mt-0.5 text-xs font-normal text-slate-400">
+                        <p className="mt-0.5 text-xs font-normal text-slate-500">
                           Filed under {c.clientName}
                         </p>
                       )}
@@ -580,7 +580,7 @@ export default function Dashboard() {
                     <td className="table-cell">
                       <StatusBadge status={c.status} />
                     </td>
-                    <td className="table-cell text-xs text-slate-400">{formatDate(c.dateOfAssessment)}</td>
+                    <td className="table-cell text-xs text-slate-500">{formatDate(c.dateOfAssessment)}</td>
                   </tr>
                 )
               })}

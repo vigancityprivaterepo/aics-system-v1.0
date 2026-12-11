@@ -408,7 +408,7 @@ export default function MedicineDatabase() {
       <div className="card mb-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
             <input
               type="text"
               placeholder="Search generic or brand name..."
@@ -687,7 +687,7 @@ export default function MedicineDatabase() {
                 <tbody>
                   {medicines.map((m, idx) => (
                     <tr key={m.id} className="table-row">
-                      <td className="table-cell text-center font-mono text-xs text-slate-400">
+                      <td className="table-cell text-center font-mono text-xs text-slate-500">
                         {(page - 1) * PAGE_SIZE + idx + 1}
                       </td>
                       <td className="table-cell font-semibold text-brand-primary">{m.genericName}</td>
@@ -741,14 +741,14 @@ export default function MedicineDatabase() {
                             </button>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">Read only</span>
+                          <span className="text-xs text-slate-500">Read only</span>
                         )}
                       </td>
                     </tr>
                   ))}
                   {medicines.length === 0 && !loading && (
                     <tr>
-                      <td colSpan={9} className="table-cell py-10 text-center text-sm text-slate-400">
+                      <td colSpan={9} className="table-cell py-10 text-center text-sm text-slate-500">
                         No medicines found.
                       </td>
                     </tr>

@@ -203,7 +203,7 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                     {/* Employee: name + username + position */}
                     <td className="px-5 py-4">
                       <div className="font-semibold text-sm text-slate-800">{u.name}</div>
-                      <div className="text-xs text-slate-400 font-mono mt-0.5">@{u.username ?? '-'}</div>
+                      <div className="text-xs text-slate-500 font-mono mt-0.5">@{u.username ?? '-'}</div>
                       {u.position && <div className="text-xs text-slate-500 mt-0.5 italic">{u.position}</div>}
                       {u.department && <div className="text-xs text-slate-500 mt-0.5">Office: {u.department}</div>}
                       <div className="mt-2 flex items-center gap-2">
@@ -212,7 +212,7 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                         ) : (
                           <div className="h-8 w-8 rounded-full border border-dashed border-slate-300 bg-slate-50" />
                         )}
-                        <label className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">
+                        <label className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-1 text-[13px] font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">
                           {uploadingPhotoUserId === u.id ? 'Uploading...' : 'Photo'}
                           <input type="file" accept="image/*" className="hidden"
                             disabled={uploadingPhotoUserId === u.id}
@@ -228,7 +228,7 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                     {/* Approval levels - individual chips */}
                     <td className="px-5 py-4">
                       {levels.length === 0 ? (
-                        <span className="text-xs text-slate-400">None</span>
+                        <span className="text-xs text-slate-500">None</span>
                       ) : (
                         <div className="flex flex-wrap gap-1">
                           {levels.map((l) => (
@@ -248,15 +248,15 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                               src={u.eSignatureUrl}
                               alt="signature"
                               className="max-h-11 max-w-[108px] object-contain"
-                              fallback={<span className="text-xs text-slate-400 items-center justify-center w-full h-full flex">No preview</span>}
+                              fallback={<span className="text-xs text-slate-500 items-center justify-center w-full h-full flex">No preview</span>}
                             />
                           </div>
                         ) : (
                           <div className="h-12 w-28 rounded border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center">
-                            <span className="text-xs text-slate-400">Not set</span>
+                            <span className="text-xs text-slate-500">Not set</span>
                           </div>
                         )}
-                        <label className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">
+                        <label className="cursor-pointer rounded-md border border-slate-200 bg-white px-2 py-1 text-[13px] font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">
                           {uploadingSignatureUserId === u.id ? 'Uploading...' : 'Upload'}
                           <input type="file" accept="image/*" className="hidden"
                             disabled={uploadingSignatureUserId === u.id}
@@ -294,7 +294,7 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                 )
               })}
               {users.length === 0 && (
-                <tr><td colSpan={6} className="px-5 py-10 text-center text-sm text-slate-400">No users found.</td></tr>
+                <tr><td colSpan={6} className="px-5 py-10 text-center text-sm text-slate-500">No users found.</td></tr>
               )}
             </tbody>
           </table>
@@ -394,10 +394,10 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                         </label>
                       ))}
                       {form.role === 'city_health_office' && (
-                        <p className="text-xs text-slate-400">City Health Office accounts cannot be assigned to case approval levels.</p>
+                        <p className="text-xs text-slate-500">City Health Office accounts cannot be assigned to case approval levels.</p>
                       )}
                       {(form.approvalLevels ?? []).length === 0 && (
-                        <p className="text-xs text-slate-400">No approval levels - employee only</p>
+                        <p className="text-xs text-slate-500">No approval levels - employee only</p>
                       )}
                     </div>
                   </div>
@@ -429,7 +429,7 @@ export default function UsersTab({ users, setUsers, loading, currentUser }) {
                   <div>
                     <label className="portal-label">
                       Signature Template Key
-                      <span className="ml-1.5 text-slate-400 font-normal normal-case tracking-normal">
+                      <span className="ml-1.5 text-slate-500 font-normal normal-case tracking-normal">
                         - used as <code className="bg-slate-100 px-1 rounded text-xs">{'{'}key{'}'}</code> in DOCX templates
                       </span>
                     </label>

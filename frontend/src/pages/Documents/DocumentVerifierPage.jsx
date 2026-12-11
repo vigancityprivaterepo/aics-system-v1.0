@@ -208,7 +208,7 @@ export default function DocumentVerifierPage() {
         <div className="card">
           <p className="portal-kicker">Manual Lookup</p>
           <h2 className="mt-1 font-display text-base font-bold text-[#0f2d52]">Paste verification code or link</h2>
-          <p className="mt-2.5 text-[12.5px] leading-relaxed text-gray-500 [text-wrap:pretty]">
+          <p className="mt-2.5 text-[14px] leading-relaxed text-gray-500 [text-wrap:pretty]">
             Accepted values include the full QR verification URL, compact token, or legacy verification code format.
           </p>
 
@@ -218,7 +218,7 @@ export default function DocumentVerifierPage() {
               onChange={(event) => setManualValue(event.target.value)}
               rows={4}
               placeholder="Paste the QR link or token here"
-              className="min-h-24 w-full resize-y rounded-[10px] border-2 border-slate-300 bg-white px-3.5 py-3 font-mono text-[12.5px] text-slate-800 placeholder:text-slate-400 focus:border-[#10b981] focus:outline-none focus:ring-4 focus:ring-emerald-500/[0.16]"
+              className="min-h-24 w-full resize-y rounded-[10px] border-2 border-slate-300 bg-white px-3.5 py-3 font-mono text-[14px] text-slate-800 placeholder:text-slate-400 focus:border-[#10b981] focus:outline-none focus:ring-4 focus:ring-emerald-500/[0.16]"
             />
             <div className="flex flex-wrap gap-3">
               <button
@@ -270,7 +270,7 @@ export default function DocumentVerifierPage() {
               ) : (
                 <AlertTriangleIcon className="h-5 w-5 shrink-0 text-amber-600" />
               )}
-              <p className={`text-[13px] font-semibold ${result.valid ? 'text-[#065f46]' : 'text-amber-900'}`}>
+              <p className={`text-[14.5px] font-semibold ${result.valid ? 'text-[#065f46]' : 'text-amber-900'}`}>
                 {result.valid ? 'Authentic — issued by CSWDO Vigan' : (result.message || 'Verification response received.')}
               </p>
             </div>
@@ -294,8 +294,8 @@ export default function DocumentVerifierPage() {
                       key={label}
                       className={`flex justify-between gap-3 py-2.5 ${index < rows.length - 1 ? 'border-b border-slate-100' : ''}`}
                     >
-                      <dt className="text-[12.5px] text-gray-500">{label}</dt>
-                      <dd className={`m-0 text-right text-[12.5px] font-semibold text-slate-800 ${extra}`}>{value}</dd>
+                      <dt className="text-[14px] text-gray-500">{label}</dt>
+                      <dd className={`m-0 text-right text-[14px] font-semibold text-slate-800 ${extra}`}>{value}</dd>
                     </div>
                   ))}
                 </dl>

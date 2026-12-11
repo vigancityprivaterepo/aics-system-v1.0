@@ -57,7 +57,7 @@ function AmountCorrectionModal({ caseData, attachments, onClose, onSaved }) {
       <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <h2 className="text-base font-semibold text-slate-900">{confirming ? 'Confirm amount correction' : 'Correct amount'}</h2>
-          <button type="button" onClick={onClose} disabled={saving} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" title="Close">
+          <button type="button" onClick={onClose} disabled={saving} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-600" title="Close">
             <XIcon className="h-4 w-4" />
           </button>
         </div>
@@ -90,7 +90,7 @@ function AmountCorrectionModal({ caseData, attachments, onClose, onSaved }) {
                       <label className="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm hover:bg-slate-50">
                         <input type="checkbox" className="accent-emerald-600" checked={linked.includes(doc.id)} onChange={() => toggle(doc.id)} />
                         <span className="truncate text-slate-800">{doc.originalName}</span>
-                        <span className="shrink-0 text-xs text-slate-400">{formatDateTime(doc.uploadedAt)}</span>
+                        <span className="shrink-0 text-xs text-slate-500">{formatDateTime(doc.uploadedAt)}</span>
                       </label>
                     </li>
                   ))}
@@ -101,7 +101,7 @@ function AmountCorrectionModal({ caseData, attachments, onClose, onSaved }) {
         ) : (
           <div className="space-y-3 px-6 py-5 text-sm">
             <p className="text-lg font-semibold text-slate-900">
-              {money(oldAmount)} <span className="text-slate-400">→</span> {money(newAmount)}
+              {money(oldAmount)} <span className="text-slate-500">→</span> {money(newAmount)}
             </p>
             <p className="text-slate-700"><span className="font-medium">Reason:</span> {reason.trim()}</p>
             <p className="text-slate-700">
@@ -349,7 +349,7 @@ export default function CaseCorrectionsCard({ caseData, onCaseChanged }) {
 
           {corrections.length > 0 && (
             <div className={attachments.length ? 'mt-2 border-t border-slate-100 pt-2' : ''}>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Correction history</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Correction history</p>
               <ul className="divide-y divide-slate-100">
                 {corrections.map((row) => (
                   <li key={row.id} className="py-1.5 text-sm">

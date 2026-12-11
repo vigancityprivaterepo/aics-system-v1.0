@@ -65,7 +65,7 @@ export default function DuplicateReviewModal({
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {match.matchReasons.map((reasonLine) => (
-                      <span key={reasonLine} className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200">
+                      <span key={reasonLine} className="rounded-full bg-emerald-50 px-2.5 py-1 text-[13px] font-medium text-emerald-700 ring-1 ring-emerald-200">
                         {reasonLine}
                       </span>
                     ))}

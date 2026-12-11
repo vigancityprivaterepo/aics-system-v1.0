@@ -112,7 +112,7 @@ export default function MedicineCaseStudyPreview({ caseData }) {
         )}
         {state.error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-300 px-6 text-center text-slate-500 text-sm">
-            <FileTextIcon className="h-8 w-8 text-slate-400" />
+            <FileTextIcon className="h-8 w-8 text-slate-500" />
             <p>Preview unavailable - DOCX renderer could not display this file.</p>
             {state.message && <p className="max-w-xl text-xs text-slate-500">{state.message}</p>}
           </div>

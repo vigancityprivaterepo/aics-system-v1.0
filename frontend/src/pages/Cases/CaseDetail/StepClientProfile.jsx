@@ -54,7 +54,7 @@ export default function StepClientProfile({ client }) {
             {client.isPwd && <span className="badge badge-blue">PWD</span>}
             {client.isSenior && <span className="badge badge-amber">Senior Citizen</span>}
             {client.isSoloParent && <span className="badge badge-purple">Solo Parent</span>}
-            {!client.is4ps && !client.isPwd && !client.isSenior && !client.isSoloParent && <span className="text-slate-400 text-xs">None</span>}
+            {!client.is4ps && !client.isPwd && !client.isSenior && !client.isSoloParent && <span className="text-slate-500 text-xs">None</span>}
           </div>
         </div>
       </div>

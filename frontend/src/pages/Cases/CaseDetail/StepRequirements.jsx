@@ -80,14 +80,14 @@ export default function StepRequirements({ caseData, onUpdate, locked, plainAssi
           <ClipboardIcon className="h-4 w-4 text-brand-primary" />
           Requirements Checklist
         </span>
-        {saving && <span className="text-xs text-slate-400 animate-pulse">Saving...</span>}
+        {saving && <span className="text-xs text-slate-500 animate-pulse">Saving...</span>}
       </div>
 
       {isPlain && (
         <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3" data-field-name="plain-assistance-kinds">
           <div className="flex items-center justify-between">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Requested Assistance Type(s)</p>
-            {savingKinds && <span className="text-xs text-slate-400 animate-pulse">Saving...</span>}
+            {savingKinds && <span className="text-xs text-slate-500 animate-pulse">Saving...</span>}
           </div>
           <p className="mt-0.5 text-xs text-slate-500">Choosing a type unlocks its columns in the checklist below.</p>
           <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">

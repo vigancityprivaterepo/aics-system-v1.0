@@ -494,12 +494,12 @@ export default function StepCaseStudy({ caseData, onUpdate, readOnly = false, on
                 <thead>
                   <tr className="bg-slate-50">
                     {['Name', 'Age', 'Relationship', 'Sex', 'Occupation', ''].map((header) => (
-                      <th key={header} className="px-3 py-2 text-left font-semibold uppercase tracking-wider text-slate-400">{header}</th>
+                      <th key={header} className="px-3 py-2 text-left font-semibold uppercase tracking-wider text-slate-500">{header}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleFamilyCount === 0 && <tr><td colSpan={6} className="px-3 py-4 text-center text-slate-400">No family members added</td></tr>}
+                  {visibleFamilyCount === 0 && <tr><td colSpan={6} className="px-3 py-4 text-center text-slate-500">No family members added</td></tr>}
                   {family.map((member, index) => (hiddenBeneficiaryKey && normalizedMemberName(member?.name) === hiddenBeneficiaryKey ? null : (
                     <tr key={index} className="border-t border-slate-100">
                       <td className="px-2 py-1.5 align-top"><input type="text" value={member.name || ''} onChange={(e) => updateFamilyMember(index, 'name', e.target.value.toUpperCase())} className="portal-input h-8 w-full py-1 text-xs leading-tight" /></td>
@@ -557,7 +557,7 @@ export default function StepCaseStudy({ caseData, onUpdate, readOnly = false, on
                         )}
                       </select>
                       <input type="hidden" {...register('beneficiaryName')} />
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500">
                         Not listed?{' '}
                         <button type="button" onClick={addHouseholdMemberAndScroll} className="font-medium text-brand-green underline underline-offset-2">
                           Add a household member

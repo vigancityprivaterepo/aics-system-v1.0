@@ -83,7 +83,7 @@ export default function PortalApplicationsQueue({
                           {application.applicant?.lastName}, {application.applicant?.firstName}
                         </p>
                         {showSubmissionWarning ? (
-                          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
+                          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[13px] font-semibold text-amber-800">
                             <AlertTriangle className="h-3.5 w-3.5" />
                             New portal application needs review
                           </div>
@@ -95,7 +95,7 @@ export default function PortalApplicationsQueue({
                       </span>
                     </div>
 
-                    <div className="mt-3 grid gap-1.5 text-xs text-slate-400 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="mt-3 grid gap-1.5 text-xs text-slate-500 sm:grid-cols-2 xl:grid-cols-3">
                       <span>Submitted: {formatDate(application.submittedAt)}</span>
                       <span>Documents: {application.documents?.length || 0}</span>
                       <span className="sm:col-span-2 xl:col-span-1">{application.applicant?.email || 'No email provided'}</span>
@@ -124,7 +124,7 @@ export default function PortalApplicationsQueue({
             </button>
             {buildVisiblePages(page, totalPages).map((item, index) => (
               item === '...'
-                ? <span key={`ellipsis-${index}`} className="px-1 py-1.5 text-xs text-slate-400">...</span>
+                ? <span key={`ellipsis-${index}`} className="px-1 py-1.5 text-xs text-slate-500">...</span>
                 : (
                   <button
                     key={item}

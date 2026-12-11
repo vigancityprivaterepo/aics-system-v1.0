@@ -144,7 +144,7 @@ function PeriodPicker({ from, to, basis, onChange, onBasisChange }) {
 }
 
 function SummaryTab({ data, onTypeDrilldown, onStatusDrilldown }) {
-  if (!data) return <div className="py-16 text-center text-sm text-slate-400">No data for selected period.</div>
+  if (!data) return <div className="py-16 text-center text-sm text-slate-500">No data for selected period.</div>
 
   const allStatuses = ['intake', 'encoding', 'for_review', 'recommending_approval', 'for_approval', 'approved', 'released', 'rejected']
 
@@ -158,9 +158,9 @@ function SummaryTab({ data, onTypeDrilldown, onStatusDrilldown }) {
           { label: 'Avg per Case', value: data.totalCases ? peso(data.totalAmount / data.totalCases) : '-', sub: 'average assistance' },
         ].map(({ label, value, sub }) => (
           <div key={label} className="card py-5 text-center">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.04em] text-slate-400">{label}</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-slate-500">{label}</p>
             <p className="mt-2.5 font-display text-[25px] font-bold text-[#0f2d52]">{value}</p>
-            <p className="mt-1 text-[11.5px] text-slate-400">{sub}</p>
+            <p className="mt-1 text-[13px] text-slate-500">{sub}</p>
           </div>
         ))}
       </div>
@@ -189,7 +189,7 @@ function SummaryTab({ data, onTypeDrilldown, onStatusDrilldown }) {
         <div className="card">
           <div className="mb-4 flex items-center justify-between">
             <p className="form-section-title">By Assistance Type</p>
-            <span className="text-xs text-slate-400">Click a row to open the matching cases</span>
+            <span className="text-xs text-slate-500">Click a row to open the matching cases</span>
           </div>
           <table className="w-full text-sm">
             <thead>
@@ -227,7 +227,7 @@ function SummaryTab({ data, onTypeDrilldown, onStatusDrilldown }) {
         <div className="card">
           <div className="mb-4 flex items-center justify-between">
             <p className="form-section-title">By Current Case Status</p>
-            <span className="text-xs text-slate-400">Click a row to open the matching cases</span>
+            <span className="text-xs text-slate-500">Click a row to open the matching cases</span>
           </div>
           <table className="w-full text-sm">
             <thead>
@@ -273,7 +273,7 @@ function CasesTab({ data, filters, basisLabel, onFilterChange, onResetFilters, p
           <div>
             <p className="portal-kicker">Case Filters</p>
             <h3 className="mt-1 text-base font-semibold text-slate-800">Review and narrow report entries</h3>
-            <p className="mt-1 text-xs text-slate-400">Listing sorted by {basisLabel.toLowerCase()}.</p>
+            <p className="mt-1 text-xs text-slate-500">Listing sorted by {basisLabel.toLowerCase()}.</p>
           </div>
           {data && (
             <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
@@ -321,10 +321,10 @@ function CasesTab({ data, filters, basisLabel, onFilterChange, onResetFilters, p
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
           {data && data.total > 0 ? (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Showing {(page - 1) * CASES_PAGE_LIMIT + 1}-{Math.min(page * CASES_PAGE_LIMIT, data.total)} of {data.total}
             </p>
-          ) : <span className="text-xs text-slate-400">No results yet</span>}
+          ) : <span className="text-xs text-slate-500">No results yet</span>}
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -384,15 +384,15 @@ function CasesTab({ data, filters, basisLabel, onFilterChange, onResetFilters, p
                     <td className="table-td px-5 py-4 align-top font-medium text-slate-800">
                       {row.clientName}
                       <div className="mt-2 flex flex-wrap gap-1">
-                        {row.is4ps && <span className="badge badge-green px-1 py-0 text-[9px]">4Ps</span>}
-                        {row.isPwd && <span className="badge badge-blue px-1 py-0 text-[9px]">PWD</span>}
-                        {row.isSenior && <span className="badge badge-amber px-1 py-0 text-[9px]">SC</span>}
-                        {row.isSoloParent && <span className="badge badge-purple px-1 py-0 text-[9px]">SP</span>}
+                        {row.is4ps && <span className="badge badge-green px-1 py-0 text-[11px]">4Ps</span>}
+                        {row.isPwd && <span className="badge badge-blue px-1 py-0 text-[11px]">PWD</span>}
+                        {row.isSenior && <span className="badge badge-amber px-1 py-0 text-[11px]">SC</span>}
+                        {row.isSoloParent && <span className="badge badge-purple px-1 py-0 text-[11px]">SP</span>}
                       </div>
                     </td>
                     <td className="table-td px-5 py-4 align-top text-xs leading-relaxed text-slate-600">
                       {row.barangay}
-                      <div className="mt-1 text-[11px] text-slate-400">{row.municipality}</div>
+                      <div className="mt-1 text-[13px] text-slate-500">{row.municipality}</div>
                     </td>
                     <td className="table-td px-5 py-4 align-top">
                       <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${meta.color}`}>
@@ -412,7 +412,7 @@ function CasesTab({ data, filters, basisLabel, onFilterChange, onResetFilters, p
               })}
               {(!data || data.cases.length === 0) && (
                 <tr>
-                  <td colSpan={8} className="table-td px-5 py-10 text-center text-slate-400">No cases found.</td>
+                  <td colSpan={8} className="table-td px-5 py-10 text-center text-slate-500">No cases found.</td>
                 </tr>
               )}
             </tbody>
@@ -431,7 +431,7 @@ function BarangayTab({ data, onDrilldown }) {
           <p className="portal-kicker">Coverage</p>
           <h3 className="mt-1 text-base font-semibold text-slate-800">Barangay distribution</h3>
         </div>
-        <span className="text-xs text-slate-400">Click a row to open the matching cases</span>
+        <span className="text-xs text-slate-500">Click a row to open the matching cases</span>
       </div>
       <div className="overflow-x-auto">
         <table className="table-base w-full min-w-full">
@@ -457,7 +457,7 @@ function BarangayTab({ data, onDrilldown }) {
                 className="cursor-pointer hover:bg-slate-50"
                 onClick={() => onDrilldown(row)}
               >
-                <td className="table-td px-5 py-4 text-xs text-slate-400">{index + 1}</td>
+                <td className="table-td px-5 py-4 text-xs text-slate-500">{index + 1}</td>
                 <td className="table-td px-5 py-4 font-medium text-slate-800">{row.barangay}</td>
                 <td className="table-td px-5 py-4 text-xs text-slate-500">{row.municipality}</td>
                 <td className="table-td px-5 py-4 text-right">{row.medicine}</td>
@@ -472,7 +472,7 @@ function BarangayTab({ data, onDrilldown }) {
             ))}
             {(!data || data.rows.length === 0) && (
               <tr>
-                <td colSpan={11} className="table-td px-5 py-10 text-center text-slate-400">No data.</td>
+                <td colSpan={11} className="table-td px-5 py-10 text-center text-slate-500">No data.</td>
               </tr>
             )}
           </tbody>
@@ -483,7 +483,7 @@ function BarangayTab({ data, onDrilldown }) {
 }
 
 function OperationsTab({ data }) {
-  if (!data) return <div className="py-16 text-center text-sm text-slate-400">No operations data.</div>
+  if (!data) return <div className="py-16 text-center text-sm text-slate-500">No operations data.</div>
 
   return (
     <div className="space-y-6">
@@ -496,7 +496,7 @@ function OperationsTab({ data }) {
           <div key={item.label} className="card text-center">
             <p className="text-2xl font-bold text-brand-dark">{item.value}</p>
             <p className="mt-1 text-xs font-semibold text-slate-500">{item.label}</p>
-            <p className="mt-1 text-[11px] text-slate-400">{item.sub}</p>
+            <p className="mt-1 text-[13px] text-slate-500">{item.sub}</p>
           </div>
         ))}
       </div>
@@ -546,7 +546,7 @@ function OperationsTab({ data }) {
               ))}
               {data.backlog.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="py-6 text-center text-xs text-slate-400">No pending backlog in the selected cohort.</td>
+                  <td colSpan={4} className="py-6 text-center text-xs text-slate-500">No pending backlog in the selected cohort.</td>
                 </tr>
               )}
             </tbody>
@@ -574,7 +574,7 @@ function OperationsTab({ data }) {
             ))}
             {data.workerLoad.length === 0 && (
               <tr>
-                <td colSpan={3} className="py-6 text-center text-xs text-slate-400">No assigned workload for this cohort.</td>
+                <td colSpan={3} className="py-6 text-center text-xs text-slate-500">No assigned workload for this cohort.</td>
               </tr>
             )}
           </tbody>
@@ -589,7 +589,7 @@ const GL_PAGE_SIZE = 15
 function GuaranteeLettersTab({ data }) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
-  if (!data) return <div className="py-8 text-center text-sm text-slate-400">Loading...</div>
+  if (!data) return <div className="py-8 text-center text-sm text-slate-500">Loading...</div>
 
   const typeLabels = { burial: 'Burial', hospital: 'Hospital', medical: 'Medical' }
   const typeColors = { burial: 'bg-slate-100 text-slate-600', hospital: 'bg-violet-100 text-violet-700', medical: 'bg-blue-100 text-blue-700' }
@@ -650,7 +650,7 @@ function GuaranteeLettersTab({ data }) {
           <tbody className="divide-y divide-slate-100">
             {filteredItems.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-sm text-slate-400 italic">
+                <td colSpan={6} className="px-5 py-10 text-center text-sm text-slate-500 italic">
                   No guarantee letter cases matched your search.
                 </td>
               </tr>
@@ -682,7 +682,7 @@ function GuaranteeLettersTab({ data }) {
                       <CheckCircleIcon className="h-3.5 w-3.5" /> Signed
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-400">Pending</span>
+                    <span className="text-xs text-slate-500">Pending</span>
                   )}
                 </td>
                 <td className="table-td px-5 py-4 text-xs text-slate-500">
@@ -694,7 +694,7 @@ function GuaranteeLettersTab({ data }) {
         </table>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-2.5">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           {filteredItems.length === 0
             ? '0 records'
             : `Showing ${pageStart + 1}-${pageStart + pageItems.length} of ${filteredItems.length} record${filteredItems.length !== 1 ? 's' : ''}`}
@@ -868,7 +868,7 @@ export default function ReportsPage() {
           <button
             key={tabItem.key}
             onClick={() => setTab(tabItem.key)}
-            className={`inline-flex h-[38px] items-center gap-[7px] rounded-[10px] border px-3.5 text-[12.5px] font-semibold transition-colors ${
+            className={`inline-flex h-[38px] items-center gap-[7px] rounded-[10px] border px-3.5 text-[14px] font-semibold transition-colors ${
               tab === tabItem.key
                 ? 'border-[#0f2d52] bg-[#0f2d52] text-white'
                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -881,7 +881,7 @@ export default function ReportsPage() {
       </div>
 
       {loading && (
-        <div className="py-12 text-center text-sm text-slate-400">Loading report...</div>
+        <div className="py-12 text-center text-sm text-slate-500">Loading report...</div>
       )}
 
       {!loading && (

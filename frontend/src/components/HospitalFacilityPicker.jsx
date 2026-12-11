@@ -49,7 +49,7 @@ export default function HospitalFacilityPicker({ value, onChange, onSelect, plac
   return (
     <div ref={containerRef} className="relative">
       <div className="relative">
-        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
         <input
           type="text"
           value={value || ''}
@@ -73,8 +73,8 @@ export default function HospitalFacilityPicker({ value, onChange, onSelect, plac
               className="cursor-pointer px-4 py-2.5 hover:bg-slate-50 border-b border-slate-100 last:border-0"
             >
               <p className="text-sm font-semibold text-slate-800">{f.facilityName}</p>
-              <p className="text-xs text-slate-400">{[f.municipality, f.province].filter(Boolean).join(', ')} · <span className="text-slate-500">{f.facilityType}</span></p>
-              {f.fullAddress && <p className="text-xs text-slate-400 truncate">{f.fullAddress}</p>}
+              <p className="text-xs text-slate-500">{[f.municipality, f.province].filter(Boolean).join(', ')} · <span className="text-slate-500">{f.facilityType}</span></p>
+              {f.fullAddress && <p className="text-xs text-slate-500 truncate">{f.fullAddress}</p>}
               {(f.doctorName || f.doctorTitle) && (
                 <p className="mt-1 text-xs text-slate-500">
                   {[f.doctorName, f.doctorTitle].filter(Boolean).join(' - ')}

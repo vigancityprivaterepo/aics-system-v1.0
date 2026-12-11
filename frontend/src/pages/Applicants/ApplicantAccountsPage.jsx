@@ -84,7 +84,7 @@ export default function ApplicantAccountsPage() {
 
       <section className="card mb-4 p-3">
         <div className="relative">
-          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={search}
@@ -102,7 +102,7 @@ export default function ApplicantAccountsPage() {
         {/* section header accent */}
         <div className="border-b border-slate-100 bg-slate-50/60 px-5 py-3 flex items-center justify-between">
           <p className="text-sm font-semibold text-slate-700">Portal Accounts</p>
-          <p className="text-xs text-slate-400">{total} account{total === 1 ? '' : 's'}</p>
+          <p className="text-xs text-slate-500">{total} account{total === 1 ? '' : 's'}</p>
         </div>
         {loading ? (
           <div className="flex justify-center py-16">

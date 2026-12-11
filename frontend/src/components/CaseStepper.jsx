@@ -51,7 +51,7 @@ export default function CaseStepper({ status, onStepClick, isStepClickable, step
                         ? 'border-red-500 bg-red-500 text-white'
                         : isCurrent
                           ? 'border-brand-primary bg-brand-primary text-white'
-                          : 'border-slate-300 bg-white text-slate-400',
+                          : 'border-slate-300 bg-white text-slate-500',
                     clickable && 'hover:opacity-90'
                   )}
                 >
@@ -60,14 +60,14 @@ export default function CaseStepper({ status, onStepClick, isStepClickable, step
                 </div>
                 <span
                   className={cn(
-                    'whitespace-nowrap text-[10px] font-medium',
+                    'whitespace-nowrap text-[12px] font-medium',
                     isDone
                       ? 'text-brand-teal'
                       : isFailed
                         ? 'text-red-500'
                         : isCurrent
                           ? 'font-semibold text-brand-primary'
-                          : 'text-slate-400'
+                          : 'text-slate-500'
                   )}
                 >
                   {step.label}

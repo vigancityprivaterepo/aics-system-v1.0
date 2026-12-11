@@ -18,6 +18,11 @@ export default {
           muted: '#6b7280',       // consistent muted text token
         },
       },
+      // Larger small text for case makers: xs 12->13.5px, sm 14->15px.
+      fontSize: {
+        xs: ['0.84375rem', { lineHeight: '1.2rem' }],
+        sm: ['0.9375rem', { lineHeight: '1.375rem' }],
+      },
       fontFamily: {
         // One typeface, AdminLTE's Source Sans (self-hosted, public/fonts), as in VUCRMS.
         display: ['"Source Sans 3"', '"Source Sans Pro"', 'system-ui', 'sans-serif'],

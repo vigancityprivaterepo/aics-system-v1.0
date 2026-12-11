@@ -133,10 +133,10 @@ export default function CaseFormatTab({ fmt, setFmt, mergeSettings, users }) {
             </div>
           </div>
           <div className="mt-4 rounded-md border border-slate-200 bg-white px-3 py-2">
-            <span className="mr-2 text-xs font-medium text-slate-400">Preview</span>
+            <span className="mr-2 text-xs font-medium text-slate-500">Preview</span>
             <span className="font-mono text-sm font-bold text-brand-primary">{selectedPreview}</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">Only the selected series is saved. Existing higher numbers are still skipped automatically.</p>
+          <p className="mt-2 text-xs text-slate-500">Only the selected series is saved. Existing higher numbers are still skipped automatically.</p>
           <div className="mt-4 flex justify-end">
             <button type="submit" disabled={caseSeriesSaving} className="portal-button-primary">
               {caseSeriesSaving ? 'Saving Series...' : `Save ${selectedSeries.label} Series`}
@@ -145,7 +145,7 @@ export default function CaseFormatTab({ fmt, setFmt, mergeSettings, users }) {
         </form>
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Approval Hierarchy Assignment</p>
-          <p className="mt-1 text-xs text-slate-400">Only employees with the matching approval level are shown. Missing e-signatures will not block approval, but documents will omit that signature image.</p>
+          <p className="mt-1 text-xs text-slate-500">Only employees with the matching approval level are shown. Missing e-signatures will not block approval, but documents will omit that signature image.</p>
           <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-3">
             {[
               { label: 'Reviewed By', field: 'reviewedByUserId', pool: reviewerUsers, role: 'reviewer' },

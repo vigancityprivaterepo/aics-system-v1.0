@@ -54,7 +54,7 @@ function RfidEnrollBanner({ label, manualUid, onManualUidChange, onCancel, savin
             </p>
           </div>
         </div>
-        <button type="button" onClick={onCancel} className="text-slate-400 hover:text-slate-600 text-xs font-medium">
+        <button type="button" onClick={onCancel} className="text-slate-500 hover:text-slate-600 text-xs font-medium">
           Cancel
         </button>
       </div>
@@ -521,7 +521,7 @@ export default function ClientProfile() {
                 {client.isPwd && <span className="badge badge-blue">PWD</span>}
                 {client.isSenior && <span className="badge badge-amber">Senior Citizen</span>}
                 {client.isSoloParent && <span className="badge badge-purple">Solo Parent</span>}
-                {!client.is4ps && !client.isPwd && !client.isSenior && !client.isSoloParent && <span className="text-slate-400 text-xs">None</span>}
+                {!client.is4ps && !client.isPwd && !client.isSenior && !client.isSoloParent && <span className="text-slate-500 text-xs">None</span>}
               </div>
             </div>
           ) : (
@@ -729,14 +729,14 @@ export default function ClientProfile() {
                       {!client.mergedIntoClient && (
                         member.rfidUid ? (
                           <div className="flex items-center gap-2">
-                            <span className="font-mono rounded bg-slate-100 px-1.5 py-0.5 text-[10px] tracking-widest text-slate-600">
+                            <span className="font-mono rounded bg-slate-100 px-1.5 py-0.5 text-[12px] tracking-widest text-slate-600">
                               {maskRfidUid(member.rfidUid)}
                             </span>
                             <button
                               type="button"
                               disabled={rfidSaving}
                               onClick={() => { setManualRfidUid(''); setRfidEnrollTarget({ type: 'family', index, name: member.name }) }}
-                              className="text-[11px] font-medium text-brand-primary hover:underline disabled:opacity-50"
+                              className="text-[13px] font-medium text-brand-primary hover:underline disabled:opacity-50"
                             >
                               Replace
                             </button>
@@ -744,7 +744,7 @@ export default function ClientProfile() {
                               type="button"
                               disabled={rfidSaving}
                               onClick={() => handleRfidRemove({ type: 'family', index, name: member.name })}
-                              className="text-[11px] font-medium text-rose-600 hover:underline disabled:opacity-50"
+                              className="text-[13px] font-medium text-rose-600 hover:underline disabled:opacity-50"
                             >
                               Remove
                             </button>
@@ -754,7 +754,7 @@ export default function ClientProfile() {
                             type="button"
                             disabled={rfidSaving}
                             onClick={() => { setManualRfidUid(''); setRfidEnrollTarget({ type: 'family', index, name: member.name }) }}
-                            className="text-[11px] font-medium text-emerald-700 hover:underline disabled:opacity-50"
+                            className="text-[13px] font-medium text-emerald-700 hover:underline disabled:opacity-50"
                           >
                             + Enroll RFID
                           </button>
@@ -764,7 +764,7 @@ export default function ClientProfile() {
                   </tr>
                 )) : (
                   <tr>
-                    <td colSpan="6" className="px-3 py-4 text-center text-slate-400">No household members saved.</td>
+                    <td colSpan="6" className="px-3 py-4 text-center text-slate-500">No household members saved.</td>
                   </tr>
                 )}
               </tbody>
@@ -812,7 +812,7 @@ export default function ClientProfile() {
                           className="portal-input"
                         />
                         {member.dateOfBirth && (
-                          <p className="mt-1 text-[11px] text-slate-500">Age: {calculateAge(member.dateOfBirth) ?? '-'}</p>
+                          <p className="mt-1 text-[13px] text-slate-500">Age: {calculateAge(member.dateOfBirth) ?? '-'}</p>
                         )}
                       </td>
                       <td className="px-3 py-2">
@@ -831,7 +831,7 @@ export default function ClientProfile() {
                                 updateFamilyMember(index, 'relationship', '')
                                 updateFamilyMember(index, 'relationshipOther', '')
                               }}
-                              className="absolute right-2 text-slate-400 hover:text-slate-600 focus:outline-none text-xs"
+                              className="absolute right-2 text-slate-500 hover:text-slate-600 focus:outline-none text-xs"
                               title="Back to dropdown list"
                             >
                               ✕
@@ -872,7 +872,7 @@ export default function ClientProfile() {
                 )
               }) : (
                   <tr>
-                    <td colSpan="6" className="px-3 py-4 text-center text-slate-400">No household members added.</td>
+                    <td colSpan="6" className="px-3 py-4 text-center text-slate-500">No household members added.</td>
                   </tr>
                 )}
               </tbody>
@@ -899,7 +899,7 @@ export default function ClientProfile() {
                     {maskRfidUid(client.rfidUid)}
                   </span>
                 </p>
-                <p className="mt-1 text-xs text-slate-400">Card is active. Tapping this card will instantly find this client.</p>
+                <p className="mt-1 text-xs text-slate-500">Card is active. Tapping this card will instantly find this client.</p>
               </div>
               <div className="flex gap-2">
                 <button
@@ -982,7 +982,7 @@ export default function ClientProfile() {
                           {desc && (
                             <p className="mt-0.5 text-xs text-slate-500 truncate">{desc}</p>
                           )}
-                          <p className="mt-0.5 text-[11px] text-slate-400">{formatDate(h.dateOfAssessment) || '—'}</p>
+                          <p className="mt-0.5 text-[13px] text-slate-500">{formatDate(h.dateOfAssessment) || '—'}</p>
                         </div>
                         <ArrowRightIcon className="h-4 w-4 text-slate-300 shrink-0" />
                       </li>
@@ -991,7 +991,7 @@ export default function ClientProfile() {
                 </ul>
                 {totalPages > 1 && (
                   <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2">
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       Page {historyPage} of {totalPages} &mdash; {client.history.length} total
                     </span>
                     <div className="flex gap-1">
@@ -1015,7 +1015,7 @@ export default function ClientProfile() {
               </>
             )
           })() : (
-            <p className="px-4 py-6 text-sm text-slate-400 italic">No cases on record.</p>
+            <p className="px-4 py-6 text-sm text-slate-500 italic">No cases on record.</p>
           )}
         </div>
       )}

@@ -321,7 +321,7 @@ export default function HospitalDatabase() {
       <div className="card mb-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
             <input
               type="text"
               placeholder="Search facility name, municipality, or address..."
@@ -434,7 +434,7 @@ export default function HospitalDatabase() {
               <tbody>
                 {facilities.map((h, idx) => (
                   <tr key={h.id} className="table-row">
-                    <td className="table-cell text-center font-mono text-xs text-slate-400">
+                    <td className="table-cell text-center font-mono text-xs text-slate-500">
                       {(page - 1) * PAGE_SIZE + idx + 1}
                     </td>
                     <td className="table-cell text-xs text-slate-500">{h.province}</td>
@@ -443,10 +443,10 @@ export default function HospitalDatabase() {
                     <td className="table-cell">
                       <span className="badge badge-blue">{h.facilityType}</span>
                     </td>
-                    <td className="table-cell text-xs text-slate-400 max-w-xs truncate">{displayOptional(h.fullAddress)}</td>
+                    <td className="table-cell text-xs text-slate-500 max-w-xs truncate">{displayOptional(h.fullAddress)}</td>
                     <td className="table-cell text-xs text-slate-500">
                       <div className="font-medium text-slate-700">{displayOptional(h.doctorName)}</div>
-                      {h.doctorTitle && <div className="mt-0.5 text-slate-400">{h.doctorTitle}</div>}
+                      {h.doctorTitle && <div className="mt-0.5 text-slate-500">{h.doctorTitle}</div>}
                     </td>
                     <td className="table-cell text-center">
                       <div className="flex justify-center gap-2">
@@ -462,7 +462,7 @@ export default function HospitalDatabase() {
                 ))}
                 {facilities.length === 0 && !loading && (
                   <tr>
-                    <td colSpan={8} className="table-cell py-10 text-center text-sm text-slate-400">
+                    <td colSpan={8} className="table-cell py-10 text-center text-sm text-slate-500">
                       No hospital facilities found.
                     </td>
                   </tr>

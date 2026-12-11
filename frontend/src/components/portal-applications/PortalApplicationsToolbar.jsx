@@ -48,7 +48,7 @@ export default function PortalApplicationsToolbar({
                 key={item.key}
                 type="button"
                 onClick={() => onNavigate(item.key)}
-                className={`inline-flex items-center gap-2 rounded-[10px] px-[13px] py-[9px] text-[13.5px] transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-[10px] px-[13px] py-[9px] text-[15px] transition-colors ${
                   isActive
                     ? 'bg-[#ecfdf5] font-semibold text-[#065f46]'
                     : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-[#0f2d52]'
@@ -57,7 +57,7 @@ export default function PortalApplicationsToolbar({
                 <Icon className="h-3.5 w-3.5" />
                 <span>{item.label}</span>
                 {typeof item.count === 'number' && item.count > 0 && (
-                  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#f43f5e] px-[5px] text-[10px] font-bold text-white">
+                  <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#f43f5e] px-[5px] text-[12px] font-bold text-white">
                     {item.count}
                   </span>
                 )}

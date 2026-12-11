@@ -130,7 +130,7 @@ export default function RichTextEditor({
     <div className="rounded-xl border border-slate-200 bg-white" data-field-name={fieldName}>
       <div className="relative">
         {!readOnly && !normalizedValue && placeholder && (
-          <div className="pointer-events-none absolute left-4 top-3 text-sm text-slate-400">
+          <div className="pointer-events-none absolute left-4 top-3 text-sm text-slate-500">
             {placeholder}
           </div>
         )}

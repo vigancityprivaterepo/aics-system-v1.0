@@ -79,9 +79,9 @@ function SearchCell({ row, rowIndex, onSearch, onSelect, onManualEdit, suggestio
       {showDrop && (
         <SuggestionDropdown anchorRef={inputRef}>
           {searching && suggestions.length === 0 ? (
-            <li className="px-4 py-3 text-xs text-slate-400 text-center font-medium">Searching medicine database...</li>
+            <li className="px-4 py-3 text-xs text-slate-500 text-center font-medium">Searching medicine database...</li>
           ) : suggestions.length === 0 && row.medicineName?.trim() ? (
-            <li className="px-4 py-3 text-xs text-slate-400 text-center">No medicines found matching "{row.medicineName}"</li>
+            <li className="px-4 py-3 text-xs text-slate-500 text-center">No medicines found matching "{row.medicineName}"</li>
           ) : (
             suggestions.map((m) => {
               const isAvail = m.isAvailable !== false
@@ -99,7 +99,7 @@ function SearchCell({ row, rowIndex, onSearch, onSelect, onManualEdit, suggestio
                       <div>
                         <p className="font-medium text-slate-800 text-sm">{m.genericName}</p>
                         {m.brandName && <p className="text-xs text-slate-500">{m.brandName}</p>}
-                        {m.unit && <p className="text-xs text-slate-400 font-mono">Form/Unit: {m.unit}</p>}
+                        {m.unit && <p className="text-xs text-slate-500 font-mono">Form/Unit: {m.unit}</p>}
                       </div>
                       <div className="text-right shrink-0">
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
@@ -242,7 +242,7 @@ export default function MedicineTable({ items = [], onChange, readOnly = false }
           <tbody>
             {items.length === 0 ? (
               <tr>
-                <td colSpan={readOnly ? 3 : 4} className="px-4 py-10 text-center text-slate-400 text-sm">
+                <td colSpan={readOnly ? 3 : 4} className="px-4 py-10 text-center text-slate-500 text-sm">
                   No medicines added. Click "Add Medicine Row" to start.
                 </td>
               </tr>

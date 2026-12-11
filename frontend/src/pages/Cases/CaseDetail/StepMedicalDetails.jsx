@@ -248,7 +248,7 @@ export default function StepMedicalDetails({ caseData, onUpdate, onNext }) {
           <div>
             <label className="portal-label">Guarantee Letter Amount (PHP) *</label>
             <input type="number" min="0" step="any" {...registerAmount(register, 'amount', { required: 'Amount is required' })} className="portal-input" placeholder="0.00" />
-            <p className="mt-1 text-xs text-slate-400">Same amount shown in Case Encoding — saving here updates it there too.</p>
+            <p className="mt-1 text-xs text-slate-500">Same amount shown in Case Encoding — saving here updates it there too.</p>
             <AmountPreview amount={amount} />
             <FieldError message={errors.amount?.message} />
             {isOverCap && (

@@ -316,9 +316,9 @@ export default function GuaranteeLetterPdfPreview({ caseData, title }) {
 
         {!loading && error && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#2f2f2f] px-6 text-center text-sm text-slate-300">
-            <FileTextIcon className="h-8 w-8 text-slate-400" />
+            <FileTextIcon className="h-8 w-8 text-slate-500" />
             <p>Preview unavailable.</p>
-            <p className="max-w-xl text-xs text-slate-400">{error}</p>
+            <p className="max-w-xl text-xs text-slate-500">{error}</p>
           </div>
         )}
 
@@ -342,7 +342,7 @@ export default function GuaranteeLetterPdfPreview({ caseData, title }) {
                     {thumbnailUrls[index] ? (
                       <img src={thumbnailUrls[index]} alt={`Guarantee letter page ${pageNumber}`} className="block w-full" />
                     ) : (
-                      <div className="text-xs text-slate-400">Loading...</div>
+                      <div className="text-xs text-slate-500">Loading...</div>
                     )}
                   </div>
                   <div className={`mt-2 text-xs font-medium ${isActive ? 'text-sky-300' : 'text-slate-300'}`}>

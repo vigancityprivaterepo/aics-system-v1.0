@@ -107,7 +107,7 @@ export default function TabHistory() {
                       </p>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400">{formatDateTime(event.occurredAt)}</p>
+                  <p className="text-xs text-slate-500">{formatDateTime(event.occurredAt)}</p>
                 </div>
               </div>
             ))}

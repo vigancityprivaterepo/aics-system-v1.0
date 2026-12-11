@@ -110,7 +110,7 @@ export default function AuditTab() {
               ))}
               {auditLogs.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="table-td px-5 py-6 text-center text-slate-400">No audit records found.</td>
+                  <td colSpan={5} className="table-td px-5 py-6 text-center text-slate-500">No audit records found.</td>
                 </tr>
               )}
             </tbody>

@@ -147,7 +147,7 @@ function ApprovalStepper({ caseId, steps }) {
         })}
       </div>
       {latest && (
-        <span className={`text-[11px] font-medium ${latest.action === 'rejected' ? 'text-red-700' : 'text-slate-600'}`}>
+        <span className={`text-[13px] font-medium ${latest.action === 'rejected' ? 'text-red-700' : 'text-slate-600'}`}>
           {latest.label} {shortDate(latest.actedAt)}
         </span>
       )}
@@ -354,7 +354,7 @@ export default function CaseList() {
       <div className="card mb-4 p-3">
           <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
             <input
               type="text"
               placeholder="Search by case id number or client name..."
@@ -457,7 +457,7 @@ export default function CaseList() {
           <p className="text-sm font-semibold text-slate-700">
             {typeParam ? `${TYPE_LABEL[typeParam] ?? typeParam} Cases` : 'All Cases'}
           </p>
-          <p className="text-xs text-slate-400">{total} result{total !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-slate-500">{total} result{total !== 1 ? 's' : ''}</p>
         </div>
         {canMarkReadyForRelease && (filterQueue === 'approved_preparing' || markableCases.length > 0) && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-emerald-50/50 px-5 py-3">
@@ -498,7 +498,7 @@ export default function CaseList() {
           <div className="portal-empty">
             <FolderIcon className="mx-auto h-12 w-12 text-slate-300 mb-3" />
             <p className="font-medium text-slate-500">No cases found</p>
-            <p className="text-sm text-slate-400 mt-1">Try adjusting your filters or open a new case.</p>
+            <p className="text-sm text-slate-500 mt-1">Try adjusting your filters or open a new case.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -565,13 +565,13 @@ export default function CaseList() {
                   )}
                   <td className="table-cell">
                     <Link to={`/cases/${c.id}`} onClick={(event) => { event.stopPropagation(); openCase(event, navigate, c.id) }} className="font-mono text-xs font-bold text-brand-primary hover:underline">
-                      {c.caseNumber || <span className="font-normal text-slate-400">—</span>}
+                      {c.caseNumber || <span className="font-normal text-slate-500">—</span>}
                     </Link>
                   </td>
                   <td className="table-cell font-medium text-slate-800">
                     {c.beneficiaryName || formatClientName(c.client)}
                     {c.beneficiaryName && (
-                      <p className="mt-0.5 text-xs font-normal text-slate-400">
+                      <p className="mt-0.5 text-xs font-normal text-slate-500">
                         Filed under {formatClientName(c.client)}
                       </p>
                     )}
@@ -597,12 +597,12 @@ export default function CaseList() {
                       <span className={`badge ${c.isBlocked ? 'badge-red' : c.overdue ? 'badge-amber' : 'badge-slate'}`}>
                         {QUEUE_LABEL[c.queue] || c.queue}
                       </span>
-                      <p className="text-[11px] text-slate-500">{c.nextAction}</p>
+                      <p className="text-[13px] text-slate-500">{c.nextAction}</p>
                       {c.readyForReleaseAt && c.status === 'approved' ? (
-                        <p className="text-[11px] font-medium text-emerald-700">Marked ready for release on {formatDate(c.readyForReleaseAt)}.</p>
+                        <p className="text-[13px] font-medium text-emerald-700">Marked ready for release on {formatDate(c.readyForReleaseAt)}.</p>
                       ) : null}
                       <ApprovalStepper caseId={c.id} steps={approvalMessages} />
-                      <div className="flex flex-wrap items-center gap-2 text-[10px]">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px]">
                         {c.isBlocked ? <span className="text-red-600 font-medium">{c.blockers?.length || 0} blocker(s)</span> : null}
                         {c.overdue ? <span className="text-amber-600 font-medium">Overdue</span> : null}
                       </div>
@@ -611,10 +611,10 @@ export default function CaseList() {
                   <td className="table-cell text-slate-500 text-xs">
                     {c.socialWorkerName || '—'}
                     {isAdmin && c.preparerNameMismatch ? (
-                      <span className="mt-1 block text-[10px] font-medium text-amber-700">Name differs from account</span>
+                      <span className="mt-1 block text-[12px] font-medium text-amber-700">Name differs from account</span>
                     ) : null}
                   </td>
-                  <td className="table-cell text-slate-400 text-xs">{formatDate(c.dateOfAssessment)}</td>
+                  <td className="table-cell text-slate-500 text-xs">{formatDate(c.dateOfAssessment)}</td>
                   <td className="table-cell">
                     <div className="flex items-center gap-1">
                       <button
@@ -623,7 +623,7 @@ export default function CaseList() {
                           openCase(event, navigate, c.id)
                         }}
                         title={canEdit ? 'Open case' : 'View reports'}
-                        className="rounded p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                        className="rounded p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                       >
                         {canEdit ? <EditIcon className="h-4 w-4" /> : <FolderIcon className="h-4 w-4" />}
                       </button>
@@ -635,7 +635,7 @@ export default function CaseList() {
                           }}
                           disabled={deletingId === c.id}
                           title="Delete case"
-                          className="rounded p-2 text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors disabled:opacity-40 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                          className="rounded p-2 text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors disabled:opacity-40 min-h-[44px] min-w-[44px] flex items-center justify-center"
                         >
                           <TrashIcon className="h-4 w-4" />
                         </button>

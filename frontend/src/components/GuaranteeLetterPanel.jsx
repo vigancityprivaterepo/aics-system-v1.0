@@ -166,20 +166,20 @@ export default function GuaranteeLetterPanel({ caseData, onUploaded }) {
               </button>
             </div>
             {canUploadSignedGl && (
-              <p className="text-xs text-slate-400">Upload a new file below to replace the existing signed GL.</p>
+              <p className="text-xs text-slate-500">Upload a new file below to replace the existing signed GL.</p>
             )}
           </div>
         ) : (
-          <p className="text-xs text-slate-400">No signed GL uploaded yet.</p>
+          <p className="text-xs text-slate-500">No signed GL uploaded yet.</p>
         )}
 
         {canUploadSignedGl && (
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-8 transition-all hover:border-brand-primary hover:bg-brand-bg">
-            <UploadIcon className="h-7 w-7 text-slate-400" />
+            <UploadIcon className="h-7 w-7 text-slate-500" />
             <p className="text-sm font-medium text-slate-600">
               {uploading ? 'Uploading...' : 'Click to upload mayor-signed GL'}
             </p>
-            <p className="text-xs text-slate-400">PDF, JPG, PNG - Max 5 MB</p>
+            <p className="text-xs text-slate-500">PDF, JPG, PNG - Max 5 MB</p>
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png"
@@ -192,7 +192,7 @@ export default function GuaranteeLetterPanel({ caseData, onUploaded }) {
 
 
         {!canUpload && (
-          <p className="text-xs italic text-slate-400">
+          <p className="text-xs italic text-slate-500">
             {isReleased
               ? 'Only the assigned case maker, an admin, or an administrative employee can upload the signed GL once released.'
               : `GL upload is disabled for ${caseData.status} cases.`}
